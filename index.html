@@ -463,8 +463,8 @@
 
     .gate-title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 2.5rem);
-      font-weight: 700;
+      font-size: clamp(1.85rem, 4.4vw, 2.25rem);
+      font-weight: 600;
       color: var(--emerald-deep);
       line-height: 1.12;
       margin-bottom: 10px;
@@ -473,10 +473,13 @@
       display: block;
       font-family: var(--font-display);
       font-style: italic;
+      font-size: clamp(2.35rem, 5.8vw, 3rem);
       font-weight: 700;
-      color: var(--saffron);
+      line-height: 1.08;
+      margin-top: 2px;
+      color: #C98422;
       letter-spacing: 0.01em;
-      text-shadow: 0 1px 10px rgba(212, 107, 30, 0.16);
+      text-shadow: 0 1px 12px rgba(201, 164, 85, 0.28);
     }
 
     .gate-meta {
@@ -842,8 +845,8 @@
       position: relative;
       z-index: 2;
       font-family: var(--font-display);
-      font-size: clamp(1.85rem, 4.6vw, 4rem);
-      font-weight: 700;
+      font-size: clamp(1.65rem, 3.8vw, 3.25rem);
+      font-weight: 600;
       color: var(--emerald-deep);
       line-height: 1.08;
       letter-spacing: -0.02em;
@@ -853,7 +856,9 @@
     .hero-title em {
       display: block;
       font-style: italic;
-      font-weight: 600;
+      font-size: clamp(2.15rem, 5vw, 4.25rem);
+      font-weight: 700;
+      margin-top: 2px;
       color: #B58B3B;
       text-shadow: 0 1px 14px rgba(229, 195, 116, 0.42);
     }
@@ -1136,7 +1141,10 @@
         font-size: clamp(1.05rem, 4.2vw, 1.2rem);
       }
       .hero-title {
-        font-size: clamp(2.125rem, 8.8vw, 2.5rem);
+        font-size: clamp(1.75rem, 7.4vw, 2.1rem);
+      }
+      .hero-title em {
+        font-size: clamp(2.25rem, 9.4vw, 2.75rem);
       }
       .hero-tagline {
         font-size: clamp(1.08rem, 4.4vw, 1.25rem);
@@ -4357,95 +4365,130 @@
 
         function drawGateFlag(W, H, t) {
           const isMob = W <= 640;
-          const amp = isMob ? 10 : 18;
-          const padY = amp + 4;
-          const totalH = H + padY * 2;
-          const bandH = totalH / 3;
-          const steps = isMob ? 36 : 64;
-          const dx = W / steps;
+          const uSteps = isMob ? 64 : 96;
+          const vBands = [
+            { v0: -1.0, v1: -0.333, r: 255, g: 153, b: 51 },  // Saffron
+            { v0: -0.333, v1: 0.333, r: 250, g: 246, b: 238 }, // Pearl White
+            { v0: 0.333, v1: 1.0, r: 19, g: 136, b: 8 }      // India Green
+          ];
 
-          function waveOffset(u) {
-            if (reducedMotion) return 0;
-            return (
-              Math.sin(u * Math.PI * 2.4 - t * 1.9) * amp * 0.7 +
-              Math.sin(u * Math.PI * 4.2 - t * 2.7) * amp * 0.3
-            );
-          }
+          const flow = reducedMotion ? 0 : t * 0.72;
+          const spanX = W * 1.24;
+          const ampY = isMob ? Math.min(H * 0.14, 105) : Math.min(H * 0.22, 185);
+          const ampZ = isMob ? 110 : 190;
+          const halfW = isMob ? Math.min(H * 0.12, 92) : Math.min(H * 0.17, 148);
+          const fov = isMob ? 620 : 920;
+          const cx = W * 0.5;
+          const cy = H * 0.5;
 
-          function fillWavyBand(yTop, yBot, color) {
-            ctx.fillStyle = color;
-            ctx.beginPath();
-            for (let i = 0; i <= steps; i++) {
-              const u = i / steps;
-              const x = u * W;
-              const y = yTop + waveOffset(u);
-              if (i === 0) ctx.moveTo(x, y);
-              else ctx.lineTo(x, y);
-            }
-            for (let i = steps; i >= 0; i--) {
-              const u = i / steps;
-              const x = u * W;
-              const y = yBot + waveOffset(u);
-              ctx.lineTo(x, y);
-            }
-            ctx.closePath();
-            ctx.fill();
-          }
-
-          // Full-screen seamless waving Indian Tricolour behind the invitation card
-          ctx.save();
-          ctx.globalAlpha = isMob ? 0.28 : 0.32;
-          fillWavyBand(-padY, -padY + bandH + 2, '#FF9933');
-          fillWavyBand(-padY + bandH, -padY + bandH * 2 + 2, '#FAF6EE');
-          fillWavyBand(-padY + bandH * 2, -padY + totalH + 2, '#138808');
-
-          // Smooth silk fold lighting across the full screen (zero strip lines)
-          const foldGrad = ctx.createLinearGradient(0, 0, W, 0);
-          for (let i = 0; i <= 16; i++) {
-            const u = i / 16;
-            const fold = reducedMotion ? 0 : Math.cos(u * Math.PI * 2.4 - t * 1.9);
-            const alpha = Math.abs(fold) * (fold >= 0 ? 0.14 : 0.18);
-            foldGrad.addColorStop(
-              u,
-              fold >= 0
-                ? `rgba(255, 250, 230, ${alpha.toFixed(3)})`
-                : `rgba(8, 32, 23, ${alpha.toFixed(3)})`
-            );
-          }
-          ctx.fillStyle = foldGrad;
-          ctx.fillRect(0, 0, W, H);
-
-          // Soft ambient golden aura in the center behind the card
-          const aura = ctx.createRadialGradient(W * 0.5, H * 0.5, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.55);
-          aura.addColorStop(0, 'rgba(242, 215, 142, 0.24)');
-          aura.addColorStop(0.5, 'rgba(201, 164, 85, 0.08)');
-          aura.addColorStop(1, 'rgba(11, 46, 34, 0.28)');
+          // Soft golden ambient glow behind the central card
+          const aura = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(W, H) * 0.48);
+          aura.addColorStop(0, 'rgba(242, 215, 142, 0.18)');
+          aura.addColorStop(0.55, 'rgba(201, 164, 85, 0.06)');
+          aura.addColorStop(1, 'rgba(11, 46, 34, 0)');
           ctx.fillStyle = aura;
           ctx.fillRect(0, 0, W, H);
 
-          // Navy Ashoka Chakra centered on the white band
-          const midWave = waveOffset(0.5);
-          const cx = W * 0.5;
-          const cy = H * 0.5 + midWave;
-          const cr = Math.min(bandH * 0.42, Math.min(W, H) * 0.14);
+          // 3D spine + twist angle along u in [0, 1]
+          function samplePoint(u, v) {
+            const twist = u * Math.PI * 2.75 - flow * 0.85 + Math.sin(u * 4.2 - flow * 0.6) * 0.65;
+            const spineX = (u - 0.5) * spanX + Math.sin(u * Math.PI * 2.3 - flow * 0.9) * (isMob ? 26 : 56);
+            const spineY =
+              Math.sin(u * Math.PI * 2.0 - flow) * ampY * 0.72 +
+              Math.cos(u * Math.PI * 3.3 - flow * 1.2 + 0.6) * ampY * 0.28;
+            const spineZ = Math.sin(u * Math.PI * 2.5 - flow * 0.95) * ampZ;
 
-          ctx.strokeStyle = '#000080';
-          ctx.lineWidth = Math.max(1.8, cr * 0.09);
-          ctx.beginPath();
-          ctx.arc(cx, cy, cr, 0, Math.PI * 2);
-          ctx.stroke();
+            // Subtle silk cupping across the ribbon width v
+            const cup = (1 - v * v) * (isMob ? 14 : 24) * Math.sin(u * 5.0 - flow);
+            const wOffset = v * halfW;
 
-          ctx.fillStyle = '#000080';
-          ctx.beginPath();
-          ctx.arc(cx, cy, cr * 0.15, 0, Math.PI * 2);
-          ctx.fill();
+            const x = spineX + Math.sin(twist) * wOffset * 0.18;
+            const y = spineY + Math.cos(twist) * wOffset + cup * Math.sin(twist);
+            const z = spineZ + Math.sin(twist) * wOffset + cup * Math.cos(twist);
 
-          ctx.lineWidth = Math.max(0.9, cr * 0.045);
-          for (let k = 0; k < 24; k++) {
-            const ang = (k / 24) * Math.PI * 2;
+            const pScale = fov / Math.max(160, fov + z);
+            return {
+              x, y, z,
+              sx: cx + x * pScale,
+              sy: cy + y * pScale
+            };
+          }
+
+          // Build 3D quads for all 3 connected tricolour bands (with 2 sub-rows per band for smooth silk curvature)
+          const quads = [];
+          const subRows = 2;
+
+          for (let bi = 0; bi < vBands.length; bi++) {
+            const band = vBands[bi];
+            for (let sr = 0; sr < subRows; sr++) {
+              const va = band.v0 + ((band.v1 - band.v0) * sr) / subRows;
+              const vb = band.v0 + ((band.v1 - band.v0) * (sr + 1)) / subRows;
+
+              for (let i = 0; i < uSteps; i++) {
+                const u0 = i / uSteps;
+                const u1 = (i + 1) / uSteps;
+
+                const p00 = samplePoint(u0, va);
+                const p10 = samplePoint(u1, va);
+                const p11 = samplePoint(u1, vb);
+                const p01 = samplePoint(u0, vb);
+
+                // Compute 3D surface normal via cross product
+                const ax = p10.x - p00.x, ay = p10.y - p00.y, az = p10.z - p00.z;
+                const bx = p01.x - p00.x, by = p01.y - p00.y, bz = p01.z - p00.z;
+                let nx = ay * bz - az * by;
+                let ny = az * bx - ax * bz;
+                let nz = ax * by - ay * bx;
+                const nLen = Math.hypot(nx, ny, nz) || 1;
+                nx /= nLen; ny /= nLen; nz /= nLen;
+
+                // Flip normal to face camera for two-sided silk shading
+                const facing = nz < 0 ? -1 : 1;
+                const fnx = nx * facing;
+                const fny = ny * facing;
+                const fnz = nz * facing;
+
+                // Key light from upper-front-left + glossy silk specular highlight
+                const lx = -0.35, ly = -0.62, lz = 0.70;
+                const diff = Math.max(0, fnx * lx + fny * ly + fnz * lz);
+                const hx = -0.22, hy = -0.38, hz = 0.90;
+                const spec = Math.pow(Math.max(0, fnx * hx + fny * hy + fnz * hz), 12);
+
+                const avgZ = (p00.z + p10.z + p11.z + p01.z) * 0.25;
+                const backTint = facing < 0 ? 0.82 : 1.0;
+                const shade = (0.42 + diff * 0.62) * backTint;
+
+                const r = Math.min(255, Math.round(band.r * shade + spec * 115));
+                const g = Math.min(255, Math.round(band.g * shade + spec * 110));
+                const b = Math.min(255, Math.round(band.b * shade + spec * 95));
+                const alpha = Math.min(0.88, 0.52 + diff * 0.22 + spec * 0.24);
+
+                quads.push({
+                  z: avgZ,
+                  p00, p10, p11, p01,
+                  color: `rgba(${r},${g},${b},${alpha.toFixed(3)})`
+                });
+              }
+            }
+          }
+
+          // Painter's algorithm: draw farthest 3D folds first, closest twists on top
+          quads.sort((a, b) => b.z - a.z);
+
+          ctx.save();
+          ctx.lineJoin = 'round';
+          for (let q = 0; q < quads.length; q++) {
+            const quad = quads[q];
+            ctx.fillStyle = quad.color;
+            ctx.strokeStyle = quad.color;
+            ctx.lineWidth = 0.75;
             ctx.beginPath();
-            ctx.moveTo(cx + Math.cos(ang) * cr * 0.15, cy + Math.sin(ang) * cr * 0.15);
-            ctx.lineTo(cx + Math.cos(ang) * cr * 0.96, cy + Math.sin(ang) * cr * 0.96);
+            ctx.moveTo(quad.p00.sx, quad.p00.sy);
+            ctx.lineTo(quad.p10.sx, quad.p10.sy);
+            ctx.lineTo(quad.p11.sx, quad.p11.sy);
+            ctx.lineTo(quad.p01.sx, quad.p01.sy);
+            ctx.closePath();
+            ctx.fill();
             ctx.stroke();
           }
           ctx.restore();
