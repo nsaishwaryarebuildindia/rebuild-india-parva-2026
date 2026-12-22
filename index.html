@@ -272,22 +272,10 @@
       justify-content: center;
       overflow: hidden;
       pointer-events: auto;
-    }
-
-    #entrance-gate.is-hidden {
-      display: none;
-      pointer-events: none;
-    }
-
-    .gate-door {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50.2%;
       background-color: #123D2F;
-      /* Sophisticated blend of forest green, subtle emerald, warm gold & delicate jaali */
+      /* Single seamless full-viewport background: forest green, subtle emerald, warm gold & delicate jaali */
       background-image:
-        radial-gradient(circle at 50% 44%, rgba(229, 195, 116, 0.18) 0%, rgba(28, 86, 65, 0.24) 38%, transparent 74%),
+        radial-gradient(circle at 50% 46%, rgba(229, 195, 116, 0.18) 0%, rgba(28, 86, 65, 0.24) 38%, transparent 74%),
         radial-gradient(circle at 20% 22%, rgba(212, 134, 48, 0.10) 0%, transparent 48%),
         radial-gradient(circle at 80% 78%, rgba(201, 164, 85, 0.11) 0%, transparent 50%),
         linear-gradient(155deg, rgba(24, 78, 59, 0.72) 0%, rgba(16, 55, 42, 0.88) 52%, rgba(11, 40, 30, 0.94) 100%),
@@ -305,8 +293,21 @@
           transparent 1px,
           transparent 34px
         );
-      transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
-      will-change: transform;
+      transition: opacity 0.85s ease;
+    }
+
+    #entrance-gate.is-opening {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #entrance-gate.is-hidden {
+      display: none;
+      pointer-events: none;
+    }
+
+    .gate-door {
+      display: none;
     }
 
     #gate-bg-canvas {
@@ -315,6 +316,7 @@
       width: 100%;
       height: 100%;
       z-index: 5;
+      opacity: 0.78;
       pointer-events: none;
       transition: opacity 0.45s ease;
     }
@@ -325,14 +327,10 @@
 
     .gate-door-left {
       left: 0;
-      border-right: 1px solid rgba(201, 164, 85, 0.65);
-      box-shadow: inset -18px 0 40px rgba(0, 0, 0, 0.35);
     }
 
     .gate-door-right {
       right: 0;
-      border-left: 1px solid rgba(201, 164, 85, 0.65);
-      box-shadow: inset 18px 0 40px rgba(0, 0, 0, 0.35);
     }
 
     #entrance-gate.is-opening .gate-door-left {
@@ -3636,7 +3634,8 @@
           { name: 'Arvind', role: 'Software Engineer', org: 'Jayamma Siddaiah MGSKDP Global Solutions Pvt. Ltd.' },
           { name: 'Sunil Kumar', role: 'Delivery Manager', org: 'TestYantra Software Solutions Pvt. Ltd.' },
           { name: 'Mrs.Gazal Raina', role: 'Social Impact & CSR Leader', org: '' },
-          { name: 'Mr.Nav Kishley', role: 'Founder & CEO', org: 'Poornakala – The Art Village' }
+          { name: 'Mr.Nav Kishley', role: 'Founder & CEO', org: 'Poornakala – The Art Village' },
+          { name: 'Robert R', role: 'Sales Support Specialist', org: 'Wissda Inc.' }
         ];
 
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4501,12 +4500,11 @@
                 const r = Math.min(255, Math.round(band.r * shade + spec * 115));
                 const g = Math.min(255, Math.round(band.g * shade + spec * 110));
                 const b = Math.min(255, Math.round(band.b * shade + spec * 95));
-                const alpha = Math.min(0.88, 0.52 + diff * 0.22 + spec * 0.24);
 
                 quads.push({
                   z: avgZ,
                   p00, p10, p11, p01,
-                  color: `rgba(${r},${g},${b},${alpha.toFixed(3)})`
+                  color: `rgb(${r},${g},${b})`
                 });
               }
             }
