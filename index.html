@@ -2518,6 +2518,37 @@
       .venue-grid {
         grid-template-columns: 1fr;
         gap: 18px;
+        text-align: left;
+        max-width: 440px;
+        margin: 0 auto 28px;
+        padding-bottom: 24px;
+      }
+      .venue-grid > div {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        column-gap: 14px;
+        align-items: start;
+      }
+      .venue-item-icon {
+        width: 44px;
+        height: 44px;
+        margin: 2px 0 0;
+        border-color: var(--brass);
+      }
+      .venue-item-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .venue-item-body {
+        min-width: 0;
+        text-align: left;
+      }
+      .venue-item-label {
+        margin-bottom: 3px;
+      }
+      .venue-item-val {
+        font-size: clamp(1.08rem, 4.5vw, 1.25rem);
+        line-height: 1.4;
       }
     }
 
@@ -3469,8 +3500,10 @@
                     <path d="M16 2v4M8 2v4M3 10h18" />
                   </svg>
                 </div>
-                <p class="venue-item-label">Date</p>
-                <p class="venue-item-val">Sunday, 27 December 2026</p>
+                <div class="venue-item-body">
+                  <p class="venue-item-label">Date</p>
+                  <p class="venue-item-val">Sunday, 27 December 2026</p>
+                </div>
               </div>
 
               <div>
@@ -3480,8 +3513,10 @@
                     <path d="M12 7v5l3 2" />
                   </svg>
                 </div>
-                <p class="venue-item-label">Time</p>
-                <p class="venue-item-val">4:30 PM IST</p>
+                <div class="venue-item-body">
+                  <p class="venue-item-label">Time</p>
+                  <p class="venue-item-val">4:30 PM IST</p>
+                </div>
               </div>
 
               <div>
@@ -3491,8 +3526,10 @@
                     <circle cx="12" cy="9.5" r="2.2" />
                   </svg>
                 </div>
-                <p class="venue-item-label">Venue</p>
-                <p class="venue-item-val">Noble International School,<br />Marenahalli, Bagaluru,<br />Bengaluru</p>
+                <div class="venue-item-body">
+                  <p class="venue-item-label">Venue</p>
+                  <p class="venue-item-val">Noble International School,<br />Marenahalli, Bagaluru,<br />Bengaluru</p>
+                </div>
               </div>
             </div>
 
