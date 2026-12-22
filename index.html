@@ -676,13 +676,15 @@
 
     @media (max-width: 900px) {
       :root {
-        --header-h: 72px;
+        --header-h: 70px;
       }
       .header-nav {
         display: none;
       }
       .mobile-menu-btn {
         display: inline-flex;
+        width: 40px;
+        height: 40px;
       }
       .header-rsvp-btn {
         padding: 9px 14px;
@@ -690,26 +692,41 @@
       }
     }
 
-    @media (max-width: 479px) {
-      .brand {
+    @media (max-width: 640px) {
+      :root {
+        --header-h: 64px;
+      }
+      .header-inner {
         gap: 10px;
       }
+      .brand {
+        gap: 9px;
+        min-width: 0;
+      }
       .brand-logo {
-        width: 44px;
-        height: 44px;
+        width: 40px;
+        height: 40px;
       }
       .brand-text {
-        font-size: 1.12rem;
+        font-size: clamp(0.98rem, 4.3vw, 1.18rem);
+      }
+      .mobile-menu-btn {
+        width: 38px;
+        height: 38px;
+      }
+      .mobile-menu-btn svg {
+        width: 18px;
+        height: 18px;
       }
     }
 
     @media (max-width: 374px) {
       .brand-text {
-        font-size: 0.98rem;
+        font-size: 0.92rem;
       }
       .brand-logo {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
       }
     }
 
@@ -1069,18 +1086,51 @@
     }
 
     @media (max-width: 640px) {
+      .section-title {
+        font-size: clamp(1.75rem, 7vw, 2.125rem);
+      }
+      .section-eyebrow {
+        font-size: clamp(0.8125rem, 3.2vw, 0.9375rem);
+      }
+      .section-pad,
+      .guests-section {
+        padding: 32px 0;
+      }
       .hero-content {
         max-width: 96%;
       }
       #hero {
-        min-height: 540px;
-        padding-top: 20px;
-        padding-bottom: 195px;
+        min-height: calc(100dvh - var(--header-h));
+        justify-content: flex-start;
+        padding: clamp(18px, 3.5vh, 30px) 16px clamp(210px, 30vh, 250px);
+      }
+      .hero-logo-wrap {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 8px;
+      }
+      .hero-host {
+        font-size: clamp(1.15rem, 4.8vw, 1.35rem);
+      }
+      .hero-invite-line {
+        font-size: clamp(1.05rem, 4.2vw, 1.2rem);
+      }
+      .hero-title {
+        font-size: clamp(2.125rem, 8.8vw, 2.5rem);
+      }
+      .hero-tagline {
+        font-size: clamp(1.08rem, 4.4vw, 1.25rem);
       }
       .hero-meta-row {
         flex-direction: column;
         gap: 3px;
-        font-size: 0.8rem;
+        font-size: clamp(1.0625rem, 4.2vw, 1.2rem);
+      }
+      .hero-meta-venue {
+        font-size: clamp(1.125rem, 4.6vw, 1.35rem);
+        line-height: 1.38;
+        max-width: 310px;
+        margin: 2px auto 0;
       }
       .hero-meta-bar .sep {
         display: none;
@@ -1122,16 +1172,35 @@
       justify-content: center;
     }
 
-    @media (max-width: 479px) {
+    @media (max-width: 640px) {
       .countdown-grid {
         gap: 8px;
       }
       .cd-tile {
-        padding: 11px 6px 9px;
+        padding: 12px 6px 10px;
       }
       .cd-unit {
-        font-size: 0.7rem;
-        letter-spacing: 0.12em;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+      }
+    }
+
+    @media (max-width: 479px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 140px));
+        max-width: 292px;
+        gap: 10px;
+      }
+      .cd-tile {
+        padding: 12px 8px 10px;
+      }
+      .cd-num {
+        font-size: 1.85rem;
+      }
+      .cd-unit {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        margin-top: 4px;
       }
     }
 
@@ -3866,9 +3935,10 @@
         });
 
         function getTargetPosition() {
-          const marginX = window.innerWidth <= 640 ? 38 : 52;
-          const minY = window.innerWidth <= 640 ? 110 : 128;
-          const maxY = window.innerHeight - (window.innerWidth <= 640 ? 48 : 60);
+          const mobile = window.innerWidth <= 640;
+          const marginX = mobile ? 34 : 52;
+          const minY = mobile ? Math.max(120, window.innerHeight - 116) : 128;
+          const maxY = window.innerHeight - (mobile ? 42 : 60);
           const scrollFrac = Math.min(1, Math.max(0, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)));
           return {
             x: window.innerWidth - marginX,
@@ -6078,7 +6148,7 @@
           const isMobile = W < 640;
 
           // 1. Dawn Sky Gradient (#FAF6EE cream -> #F6DFA5 golden amber horizon)
-          const horizonY = H * 0.80;
+          const horizonY = isMobile ? H * 0.84 : H * 0.80;
           const sky = ctx.createLinearGradient(0, 0, 0, H);
           sky.addColorStop(0, '#FAF6EE');
           sky.addColorStop(0.45, '#FBF1D9');
@@ -6168,12 +6238,12 @@
 
           // 6. LEFT SIDE: Complete Rounded Umbrella Rain-Tree / Banyan + Live Fork Sunburst
           const treeAspect = TW / TH;
-          const maxTreeH = isMobile ? Math.min(H * 0.42, 270) : Math.min(H - 36, H * 0.88);
-          const maxTreeW = isMobile ? W * 0.56 : W * 0.45;
+          const maxTreeH = isMobile ? Math.min(H * 0.25, 175) : Math.min(H - 36, H * 0.88);
+          const maxTreeW = isMobile ? W * 0.44 : W * 0.45;
           const treeDrawH = Math.min(maxTreeH, maxTreeW / treeAspect);
           const treeDrawW = treeDrawH * treeAspect;
           const treeScale = treeDrawW / TW;
-          const treeLeftX = isMobile ? -W * 0.06 : -W * 0.075;
+          const treeLeftX = isMobile ? -W * 0.08 : -W * 0.075;
           const treeGroundY = horizonY + 18;
           const treeTopY = treeGroundY - 855 * treeScale;
 
@@ -6196,7 +6266,7 @@
 
           // Draw pre-baked tree with gentle wind sway
           ctx.save();
-          ctx.globalAlpha = isMobile ? 0.4 : 1;
+          ctx.globalAlpha = isMobile ? 0.92 : 1;
           ctx.translate(treeLeftX + 600 * treeScale, treeGroundY);
           if (!reducedMotion) ctx.transform(1, 0, Math.sin(t * 0.7) * 0.008, 1, 0, 0);
           ctx.drawImage(treeCanvas, -600 * treeScale, -855 * treeScale, treeDrawW, treeDrawH);
@@ -6255,12 +6325,12 @@
           ctx.restore();
 
           // 8. RIGHT SIDE: Single Brass-Topped Flagpole, 4 Grounded Youths & 60-Strip Indian Tricolour
-          const flagW = isMobile ? Math.min(96, W * 0.26) : Math.min(188, W * 0.155);
+          const flagW = isMobile ? Math.min(80, W * 0.21) : Math.min(188, W * 0.155);
           const flagH = flagW * 0.66;
           // Symmetrical placement balancing the left tree + studying students
-          const poleX = Math.min(W - flagW - 24, W * (isMobile ? 0.72 : 0.785));
+          const poleX = isMobile ? (W - flagW - 18) : Math.min(W - flagW - 24, W * 0.785);
           const hillRightY = horizonY + 12;
-          const poleTopY = isMobile ? hillRightY - 142 : Math.max(58, hillRightY - H * 0.43);
+          const poleTopY = isMobile ? hillRightY - 110 : Math.max(58, hillRightY - H * 0.43);
 
           // Flagpole
           ctx.strokeStyle = '#4A3621';
@@ -6280,11 +6350,12 @@
           drawRipplingFlag(poleX + 1.5, poleTopY + 2, flagW, flagH, t);
 
           // 4 REALISTIC Grounded Heroic Citizens holding the flagpole
-          drawRealisticYouths(poleX, hillRightY + 4, isMobile ? 0.76 : Math.min(1.24, W / 1020), t, reducedMotion);
+          drawRealisticYouths(poleX, hillRightY + 4, isMobile ? 0.65 : Math.min(1.24, W / 1020), t, reducedMotion);
 
           // 9. Lush Wind-Swaying Foreground Grass & Hillside Tufts
           ctx.lineCap = 'round';
-          hillTufts.forEach(gt => {
+          hillTufts.forEach((gt, idx) => {
+            if (isMobile && idx % 3 !== 0) return;
             const gx = gt.x * W;
             const hillY = getFrontHillPoint(gx, horizonY).y;
             const gy = Math.min(H - 8, hillY + gt.yOff);
@@ -6299,7 +6370,8 @@
             ctx.stroke();
           });
 
-          grassBlades.forEach(g => {
+          grassBlades.forEach((g, idx) => {
+            if (isMobile && idx % 3 !== 0) return;
             const gx = g.x * W;
             const gy = H - 1 - g.yOff;
             const sway = reducedMotion ? 2 : Math.sin(t * 2.1 + g.p) * 5.2;
