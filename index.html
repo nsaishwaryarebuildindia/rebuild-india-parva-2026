@@ -10,6 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  </script>
 
   <style>
     /* =========================================================================
@@ -42,7 +51,7 @@
 
       --radius: 2px;
       --radius-md: 4px;
-      --header-h: 66px;
+      --header-h: 82px;
       --shadow-card: 0 12px 34px -12px rgba(11, 46, 34, 0.12), 0 2px 6px rgba(11, 46, 34, 0.05);
       --shadow-elevated: 0 22px 48px -14px rgba(11, 46, 34, 0.2);
     }
@@ -78,6 +87,11 @@
     button, a {
       font-family: inherit;
       cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--header-h) + 12px);
     }
 
     button:focus-visible, a:focus-visible {
@@ -106,11 +120,11 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      min-height: 44px;
-      padding: 12px 22px;
-      font-size: 0.78rem;
+      min-height: 50px;
+      padding: 14px 28px;
+      font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       text-decoration: none;
       border-radius: var(--radius);
@@ -199,20 +213,20 @@
 
     /* Section Header Motif */
     .section-eyebrow {
-      font-size: 0.72rem;
+      font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
       font-weight: 700;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--saffron);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: block;
     }
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 3.8vw, 2.95rem);
+      font-size: clamp(2.15rem, 3.6vw, 2.875rem);
       font-weight: 600;
       color: var(--emerald-deep);
-      line-height: 1.16;
+      line-height: 1.15;
       letter-spacing: -0.01em;
     }
     .section-title em {
@@ -486,10 +500,11 @@
       top: 0;
       z-index: 900;
       height: var(--header-h);
-      background: rgba(250, 246, 238, 0.94);
+      background: rgba(250, 246, 238, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--brass-hair);
+      border-bottom: 1px solid rgba(181, 139, 59, 0.48);
+      box-shadow: 0 4px 18px rgba(11, 46, 34, 0.05);
     }
 
     .header-inner {
@@ -497,70 +512,84 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 14px;
       text-decoration: none;
       color: var(--emerald-deep);
       flex-shrink: 0;
     }
     .brand-logo {
-      width: 38px;
-      height: 38px;
+      width: 52px;
+      height: 52px;
       background: #FFFFFF;
-      border: 1px solid rgba(181, 139, 59, 0.38);
+      border: 1px solid rgba(181, 139, 59, 0.48);
       border-radius: 50%;
       padding: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(11, 46, 34, 0.08);
+    }
+    .brand-logo .ri-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
     }
     .brand-text {
       font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-size: clamp(1.24rem, 1.65vw, 1.54rem);
+      font-weight: 700;
       letter-spacing: -0.01em;
+      line-height: 1.15;
+      white-space: nowrap;
     }
     .brand-text em {
       font-style: italic;
-      color: var(--saffron);
-      font-weight: 500;
+      color: var(--brass);
+      font-weight: 600;
     }
 
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: clamp(24px, 3vw, 42px);
     }
     .header-nav a {
+      display: inline-flex;
+      align-items: center;
       text-decoration: none;
-      font-size: 0.72rem;
+      font-size: clamp(0.9375rem, 1.04vw, 1.0625rem);
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--emerald-deep);
       position: relative;
-      padding: 4px 0;
-      transition: color 0.2s ease;
+      padding: 8px 0;
+      white-space: nowrap;
+      transition: color 0.22s ease;
     }
     .header-nav a::after {
       content: '';
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 0;
-      height: 1px;
-      background: var(--saffron);
+      bottom: 2px;
+      height: 1.5px;
+      background: var(--brass);
       transform: scaleX(0);
       transform-origin: center;
-      transition: transform 0.22s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .header-nav a:hover {
-      color: var(--saffron);
+      color: var(--brass);
     }
     .header-nav a:hover::after {
       transform: scaleX(1);
@@ -623,10 +652,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 44px;
-      padding: 10px 12px;
+      min-height: 48px;
+      padding: 12px 14px;
       text-decoration: none;
-      font-size: 0.8rem;
+      font-size: 0.95rem;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -645,7 +674,10 @@
       background: rgba(181, 139, 59, 0.08);
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 900px) {
+      :root {
+        --header-h: 72px;
+      }
       .header-nav {
         display: none;
       }
@@ -658,13 +690,26 @@
       }
     }
 
-    @media (max-width: 374px) {
-      .brand-text {
-        font-size: 0.92rem;
+    @media (max-width: 479px) {
+      .brand {
+        gap: 10px;
       }
       .brand-logo {
-        width: 34px;
-        height: 34px;
+        width: 44px;
+        height: 44px;
+      }
+      .brand-text {
+        font-size: 1.12rem;
+      }
+    }
+
+    @media (max-width: 374px) {
+      .brand-text {
+        font-size: 0.98rem;
+      }
+      .brand-logo {
+        width: 38px;
+        height: 38px;
       }
     }
 
@@ -674,12 +719,12 @@
     #hero {
       position: relative;
       width: 100%;
-      min-height: clamp(560px, 84vh, 780px);
+      min-height: calc(100dvh - var(--header-h));
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding: clamp(28px, 4.5vw, 54px) 16px clamp(150px, 22vw, 240px);
+      justify-content: center;
+      padding: clamp(14px, 2vh, 26px) 16px clamp(130px, 19vh, 185px);
       overflow: hidden;
       background: linear-gradient(180deg, #FAF6EE 0%, #FBF3E0 52%, #F6DFA5 100%);
     }
@@ -704,13 +749,13 @@
     }
 
     .hero-logo-wrap {
-      width: 88px;
-      height: 88px;
-      margin: 0 auto 14px;
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 10px;
       background: rgba(255, 255, 255, 0.96);
       border: 1px solid rgba(181, 139, 59, 0.52);
       border-radius: 50%;
-      padding: 6px;
+      padding: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -719,7 +764,7 @@
 
     .hero-host {
       font-family: var(--font-display);
-      font-size: clamp(1.2rem, 2.2vw, 1.62rem);
+      font-size: clamp(1.32rem, 2.1vw, 1.65rem);
       font-weight: 600;
       color: var(--emerald-deep);
       line-height: 1.28;
@@ -730,35 +775,81 @@
     .hero-invite-line {
       font-family: var(--font-editorial);
       font-style: italic;
-      font-size: clamp(1.12rem, 1.7vw, 1.38rem);
+      font-size: clamp(1.18rem, 1.7vw, 1.42rem);
       color: var(--ink-muted);
       margin-bottom: 8px;
       text-shadow: 0 1px 10px rgba(250, 246, 238, 0.95);
     }
 
+    .hero-title-plaque {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      margin: 2px auto 8px;
+      padding: clamp(26px, 3vw, 38px) clamp(68px, 8.8vw, 114px) clamp(24px, 2.8vw, 34px);
+    }
+
+    .title-cartouche-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      filter: drop-shadow(0 14px 28px rgba(11, 46, 34, 0.16)) drop-shadow(0 0 24px rgba(229, 195, 116, 0.42));
+    }
+
     .hero-title {
+      position: relative;
+      z-index: 2;
       font-family: var(--font-display);
-      font-size: clamp(2.8rem, 5.6vw, 4.65rem);
+      font-size: clamp(1.85rem, 4.6vw, 4rem);
       font-weight: 700;
       color: var(--emerald-deep);
-      line-height: 1.04;
+      line-height: 1.08;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
-      text-shadow: 0 2px 16px rgba(250, 246, 238, 0.95);
+      margin-bottom: 0;
+      text-shadow: 0 1px 10px rgba(255, 253, 248, 0.85);
     }
     .hero-title em {
+      display: block;
       font-style: italic;
       font-weight: 600;
-      color: var(--saffron);
+      color: #B58B3B;
+      text-shadow: 0 1px 14px rgba(229, 195, 116, 0.42);
+    }
+
+    .title-cartouche-lotus {
+      position: relative;
+      z-index: 2;
+      margin-top: 6px;
+      width: 26px;
+      height: 14px;
+      color: #B58B3B;
+      pointer-events: none;
+      filter: drop-shadow(0 0 6px rgba(229, 195, 116, 0.55));
+    }
+
+    @media (max-width: 640px) {
+      .hero-title-plaque {
+        padding: 24px 46px 24px;
+      }
+      .title-cartouche-lotus {
+        width: 20px;
+        height: 11px;
+        margin-top: 4px;
+      }
     }
 
     .hero-tagline {
       font-family: var(--font-editorial);
       font-style: italic;
-      font-size: clamp(1.18rem, 1.9vw, 1.52rem);
+      font-size: clamp(1.22rem, 1.85vw, 1.5rem);
       color: var(--emerald);
       letter-spacing: 0.02em;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       text-shadow: 0 1px 10px rgba(250, 246, 238, 0.95);
     }
 
@@ -789,7 +880,8 @@
       }
       #hero {
         min-height: 580px;
-        padding-bottom: 210px;
+        padding-top: 22px;
+        padding-bottom: 195px;
       }
     }
     .hero-meta-bar {
@@ -811,14 +903,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px 14px;
-      font-size: clamp(0.88rem, 1.25vw, 1.02rem);
+      font-size: clamp(0.95rem, 1.25vw, 1.125rem);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
     .hero-meta-venue {
       font-family: var(--font-editorial);
-      font-size: clamp(1.08rem, 1.55vw, 1.32rem);
+      font-size: clamp(1.15rem, 1.6vw, 1.375rem);
       font-weight: 600;
       letter-spacing: 0.015em;
       color: var(--emerald-deep);
@@ -829,56 +921,146 @@
       45%, 100% { transform: translateX(240%) skewX(-22deg); }
     }
 
-    .hero-app-cta {
+    /* =========================================================================
+       HERO ORBITAL LOGO & REVEALED APP REGISTRATION LINK (NO BOX / NO BORDER)
+    ========================================================================= */
+    .hero-invite-seal {
       position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 18px;
-      padding: 12px 24px;
-      background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald-mid) 100%);
-      border: 1.5px solid var(--brass-light);
-      border-radius: var(--radius-md);
-      color: #FAF6EE;
-      font-size: clamp(0.76rem, 1.1vw, 0.88rem);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-decoration: none;
-      box-shadow: 0 10px 26px rgba(11, 46, 34, 0.28), 0 0 18px rgba(201, 164, 85, 0.3);
-      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      width: 0;
+      height: 0;
+      overflow: visible;
     }
 
-    .hero-app-cta::before {
-      content: "";
-      position: absolute;
-      top: 0;
+    .hero-floating-companion {
+      position: fixed;
       left: 0;
-      width: 48%;
+      top: 0;
+      width: 120px;
+      height: 120px;
+      margin-left: -60px;
+      margin-top: -60px;
+      z-index: 880;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .hero-orbit-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 244, 204, 0.38), transparent);
-      animation: heroShine 3.6s ease-in-out infinite;
       pointer-events: none;
     }
 
-    .hero-app-cta:hover {
-      transform: translateY(-2px);
-      border-color: #F2D78E;
-      box-shadow: 0 14px 32px rgba(11, 46, 34, 0.36), 0 0 26px rgba(231, 198, 117, 0.52);
+    .hero-orbital-logo-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 3;
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 6px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      cursor: pointer;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
     }
 
-    .hero-app-cta-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--saffron-bright);
-      transform: rotate(45deg);
-      flex-shrink: 0;
+    .hero-orbital-logo-btn img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+      box-shadow: 0 0 18px rgba(229, 195, 116, 0.9), 0 4px 12px rgba(11, 46, 34, 0.24);
+      transition: transform 0.26s ease, box-shadow 0.26s ease;
+    }
+
+    .hero-orbital-logo-btn:hover img,
+    .hero-orbital-logo-btn:focus-visible img {
+      transform: scale(1.1);
+      box-shadow: 0 0 28px rgba(242, 215, 142, 0.98), 0 8px 20px rgba(11, 46, 34, 0.34);
+    }
+
+    .hero-reveal-link {
+      position: fixed;
+      z-index: 885;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      max-width: min(440px, calc(100vw - 24px));
+      padding: 4px 6px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: var(--emerald-deep);
+      font-family: var(--font-display);
+      font-size: clamp(1.0625rem, 1.35vw, 1.2rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      text-shadow:
+        0 0 12px rgba(250, 246, 238, 0.98),
+        0 0 6px rgba(250, 246, 238, 0.98),
+        0 1px 4px rgba(250, 246, 238, 0.98);
+      cursor: pointer;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease, color 0.22s ease;
+    }
+
+    .hero-reveal-link.is-visible {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .hero-reveal-link-text {
+      border-bottom: 1.5px solid #B58B3B;
+      padding-bottom: 2px;
+    }
+
+    .hero-reveal-link:hover {
+      color: #8C6219;
+    }
+
+    .hero-reveal-arrow {
+      display: inline-block;
+      color: #B58B3B;
+      transition: transform 0.22s ease;
+    }
+
+    .hero-reveal-link:hover .hero-reveal-arrow {
+      transform: translateX(4px);
+    }
+
+    @media (max-width: 640px) {
+      .hero-orbital-logo-btn {
+        width: 50px;
+        height: 50px;
+      }
+      .hero-orbital-logo-btn img {
+        width: 38px;
+        height: 38px;
+      }
+      .hero-reveal-link {
+        font-size: 0.95rem;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-app-cta::before {
-        animation: none;
+      .hero-reveal-link {
+        transition: none;
       }
     }
     .hero-meta-bar .sep {
@@ -892,8 +1074,8 @@
       }
       #hero {
         min-height: 540px;
-        padding-top: 26px;
-        padding-bottom: 205px;
+        padding-top: 20px;
+        padding-bottom: 195px;
       }
       .hero-meta-row {
         flex-direction: column;
@@ -912,7 +1094,7 @@
       background: var(--emerald-deep);
       border-top: 1px solid var(--brass);
       border-bottom: 1px solid var(--brass);
-      padding: 28px 0;
+      padding: clamp(28px, 3vw, 36px) 0;
     }
 
     .countdown-wrap {
@@ -924,9 +1106,9 @@
     }
 
     .countdown-label {
-      font-size: 0.7rem;
+      font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
       font-weight: 700;
-      letter-spacing: 0.26em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--brass-light);
     }
@@ -948,7 +1130,7 @@
         padding: 11px 6px 9px;
       }
       .cd-unit {
-        font-size: 0.58rem;
+        font-size: 0.7rem;
         letter-spacing: 0.12em;
       }
     }
@@ -963,7 +1145,7 @@
 
     .cd-num {
       font-family: var(--font-display);
-      font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+      font-size: clamp(1.85rem, 3.4vw, 2.5rem);
       font-weight: 700;
       color: var(--emerald-deep);
       line-height: 1;
@@ -971,7 +1153,7 @@
     }
 
     .cd-unit {
-      font-size: 0.65rem;
+      font-size: clamp(0.75rem, 0.88vw, 0.875rem);
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -994,47 +1176,39 @@
        SECTION 5 — UNIFIED PROGRAMME SECTION (#programme)
     ========================================================================= */
     .section-pad {
-      padding: clamp(64px, 8vw, 102px) 0;
+      padding: clamp(36px, 4vw, 48px) 0;
     }
 
     .section-head {
       text-align: center;
-      margin-bottom: 48px;
+      margin-bottom: clamp(24px, 3vw, 36px);
     }
 
     #programme .section-head {
-      margin-bottom: 36px;
+      margin-bottom: clamp(24px, 3vw, 36px);
     }
 
     .programme-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
+      gap: clamp(32px, 4vw, 48px);
       align-items: stretch;
     }
 
     @media (max-width: 860px) {
       .programme-grid {
         grid-template-columns: 1fr;
+        gap: 44px;
       }
     }
 
     .prog-card {
-      background: var(--ivory-card);
-      border: 1px solid rgba(181, 139, 59, 0.56);
-      border-top: 3px solid var(--brass);
-      border-radius: var(--radius-md);
-      padding: 22px 22px 24px;
-      box-shadow: var(--shadow-card);
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .prog-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--brass);
-      box-shadow: var(--shadow-elevated);
     }
 
     .prog-stage {
@@ -1091,29 +1265,29 @@
     }
 
     .launch-kicker {
-      font-size: 0.68rem;
+      font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
       font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--saffron);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .launch-title {
       font-family: var(--font-display);
-      font-size: clamp(1.32rem, 1.75vw, 1.52rem);
+      font-size: clamp(1.2rem, 1.9vw, 1.65rem);
       font-weight: 600;
       color: var(--emerald-deep);
-      line-height: 1.25;
-      text-wrap: balance;
-      margin-bottom: 8px;
+      line-height: 1.24;
+      margin-bottom: 12px;
     }
 
     .launch-desc {
-      font-size: 0.94rem;
+      font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
       color: var(--ink-muted);
-      line-height: 1.6;
-      margin-bottom: 18px;
+      line-height: 1.72;
+      max-width: 52ch;
+      margin-bottom: 22px;
     }
 
     .prog-cta-wrap {
@@ -1377,13 +1551,15 @@
 
     .book-edition {
       font-family: var(--font-display);
-      font-size: 0.58rem;
+      font-size: 0.52rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      line-height: 1.25;
+      line-height: 1.15;
       writing-mode: vertical-rl;
       transform: rotate(180deg);
+      max-height: 128px;
+      text-align: center;
       color: #FAF6EE;
       position: relative;
       z-index: 1;
@@ -1578,9 +1754,6 @@
     }
 
     @media (max-width: 480px) {
-      .prog-card {
-        padding: 18px 16px 20px;
-      }
       .shelf-flank {
         display: none;
       }
@@ -1601,11 +1774,11 @@
     }
 
     /* =========================================================================
-       SECTION 5 — CHIEF GUESTS HONOR FOLIO CARDS (#guests)
+       SECTION 5 — DISTINGUISHED GUESTS SHOWCASE (#guests)
     ========================================================================= */
     .guests-section {
       position: relative;
-      padding: clamp(48px, 5.2vw, 68px) 0;
+      padding: clamp(36px, 4vw, 48px) 0;
       background:
         radial-gradient(circle at 50% 0%, rgba(201, 164, 85, 0.14) 0%, transparent 58%),
         radial-gradient(circle at 50% 100%, rgba(201, 164, 85, 0.08) 0%, transparent 52%),
@@ -1631,7 +1804,7 @@
     }
 
     .guests-section .section-head {
-      margin-bottom: 30px;
+      margin-bottom: clamp(24px, 3vw, 34px);
     }
 
     .guests-section .section-eyebrow {
@@ -1658,110 +1831,170 @@
     .guests-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-      max-width: 900px;
+      gap: 44px;
+      max-width: 1040px;
       margin: 0 auto;
-      align-items: stretch;
+      align-items: start;
+      position: relative;
     }
 
-    @keyframes guestFadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .guests-grid::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 12%;
+      bottom: 12%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(201, 164, 85, 0.45), transparent);
+      pointer-events: none;
     }
 
     .honor-folio {
       height: 100%;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, var(--ivory-card) 0%, #F8F1E4 100%);
-      border: 1px solid rgba(181, 139, 59, 0.72);
-      border-radius: var(--radius-md);
-      padding: 8px;
-      box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.38);
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-      animation: guestFadeUp 0.65s ease both;
-    }
-
-    .honor-folio:nth-child(1) {
-      animation-delay: 0.06s;
-    }
-
-    .honor-folio:nth-child(2) {
-      animation-delay: 0.16s;
-    }
-
-    .honor-folio:hover {
-      transform: translateY(-3px);
-      border-color: var(--brass-light);
-      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.46);
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
     }
 
     .honor-inner {
       position: relative;
       flex: 1;
-      border: 1px solid rgba(181, 139, 59, 0.38);
-      padding: 24px 24px 26px;
+      border: none;
+      padding: 18px 20px 12px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
+      background: radial-gradient(circle at 50% 34%, rgba(201, 164, 85, 0.14) 0%, transparent 62%);
     }
 
+    .honor-inner .folio-corner {
+      display: none;
+    }
+
+    /* Circular Royal Medallion Portrait Frame */
     .guest-portrait-stage {
-      width: 100%;
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    .guest-medallion-wrap {
+      position: relative;
+      width: 244px;
+      height: 244px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes medallionSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes medallionSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .guest-medallion-halo {
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      pointer-events: none;
+      color: #B58B3B;
+      animation: medallionSpin 32s linear infinite;
+    }
+
+    .guest-medallion-halo-inner {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(181, 139, 59, 0.52);
+      pointer-events: none;
+      animation: medallionSpinReverse 24s linear infinite;
     }
 
     .guest-portrait-frame {
-      width: min(100%, 224px);
-      aspect-ratio: 4 / 5;
-      padding: 5px;
-      background: var(--ivory-card);
-      border: 1px solid rgba(181, 139, 59, 0.78);
-      border-radius: var(--radius);
-      box-shadow: 0 12px 24px -10px rgba(11, 46, 34, 0.24);
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #F0D48A 0%, #B58B3B 50%, #8A6623 100%);
+      box-shadow:
+        0 18px 36px -10px rgba(11, 46, 34, 0.34),
+        0 0 26px rgba(201, 164, 85, 0.28);
     }
 
     .guest-portrait-inner {
       position: relative;
       width: 100%;
       height: 100%;
+      border-radius: 50%;
       overflow: hidden;
-      border: 1px solid rgba(181, 139, 59, 0.32);
-      background: radial-gradient(circle at 50% 30%, #FFFDF8 0%, #EFE5D1 100%);
+      border: 2px solid var(--ivory-card);
+      background: radial-gradient(circle at 50% 32%, #FFFDF8 0%, #EFE4CE 100%);
     }
 
     .guest-portrait-inner::after {
       content: "";
       position: absolute;
       inset: 0;
+      border-radius: 50%;
       pointer-events: none;
-      box-shadow: inset 0 0 18px rgba(15, 42, 30, 0.1);
+      box-shadow: inset 0 0 24px rgba(15, 42, 30, 0.14);
     }
 
     .guest-portrait {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 10%;
+      object-position: center 12%;
       display: block;
       mix-blend-mode: multiply;
-      filter: contrast(1.02) saturate(1.04);
+      filter: contrast(1.03) saturate(1.05);
       transition: transform 0.38s ease;
     }
 
     .honor-folio:hover .guest-portrait {
-      transform: scale(1.02);
+      transform: scale(1.03);
+    }
+
+    .guest-ribbon {
+      position: relative;
+      z-index: 2;
+      margin-top: -14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 16px;
+      background: var(--emerald-deep);
+      border: 1px solid var(--brass-light);
+      border-radius: var(--radius);
+      color: #F2D78E;
+      font-size: clamp(0.75rem, 0.85vw, 0.875rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 14px rgba(11, 46, 34, 0.26);
+    }
+
+    .guest-ribbon::before,
+    .guest-ribbon::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      background: var(--saffron-bright);
+      transform: rotate(45deg);
     }
 
     .guest-info {
@@ -1773,24 +2006,22 @@
       justify-content: flex-start;
     }
 
-    .guest-eyebrow {
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--saffron);
-      margin-bottom: 6px;
-    }
-
     .guests-section .guest-name {
       font-family: var(--font-display);
-      font-size: clamp(1.36rem, 1.85vw, 1.62rem);
+      font-size: clamp(1.22rem, 2.05vw, 1.85rem);
       font-weight: 600;
-      color: var(--emerald-deep);
-      line-height: 1.25;
+      color: var(--ivory);
+      line-height: 1.22;
       letter-spacing: 0.01em;
-      text-wrap: balance;
+      white-space: nowrap;
       margin-bottom: 0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .guests-section .guest-name em {
+      font-style: italic;
+      color: #E5C374;
+      font-weight: 500;
     }
 
     .guest-ornament {
@@ -1798,8 +2029,8 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      width: 108px;
-      margin: 11px auto 11px;
+      width: 112px;
+      margin: 13px auto 13px;
     }
 
     .guest-ornament::before,
@@ -1807,59 +2038,69 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(181, 139, 59, 0.8));
+      background: linear-gradient(90deg, transparent, rgba(229, 195, 116, 0.85));
     }
 
     .guest-ornament::after {
-      background: linear-gradient(90deg, rgba(181, 139, 59, 0.8), transparent);
+      background: linear-gradient(90deg, rgba(229, 195, 116, 0.85), transparent);
     }
 
     .guest-ornament-diamond {
       width: 5px;
       height: 5px;
-      background: var(--brass);
+      background: var(--brass-light);
       transform: rotate(45deg);
       flex-shrink: 0;
     }
 
     .guests-section .guest-role {
       font-family: var(--font-sans);
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--ink-muted);
-      line-height: 1.5;
-      max-width: 320px;
+      font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+      font-weight: 400;
+      color: rgba(250, 246, 238, 0.92);
+      line-height: 1.72;
+      max-width: 420px;
     }
 
     @media (max-width: 900px) {
       .guests-grid {
-        gap: 20px;
+        gap: 28px;
       }
-      .honor-inner {
-        padding: 20px 18px 22px;
-      }
-      .guest-portrait-frame {
-        width: min(100%, 200px);
+      .guest-medallion-wrap {
+        width: 214px;
+        height: 214px;
       }
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .guests-grid {
         grid-template-columns: 1fr;
-        max-width: 420px;
+        max-width: 440px;
+        gap: 36px;
       }
-      .guest-portrait-frame {
-        width: min(100%, 220px);
+      .guests-grid::before {
+        display: none;
+      }
+      .honor-inner {
+        padding: 12px 16px 8px;
+      }
+      .guest-medallion-wrap {
+        width: 220px;
+        height: 220px;
+      }
+      .guests-section .guest-name {
+        font-size: clamp(1.2rem, 5.2vw, 1.65rem);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .honor-folio {
-        animation: none;
-        transition: none;
-      }
+      .honor-folio,
       .guest-portrait {
         transition: none;
+      }
+      .guest-medallion-halo,
+      .guest-medallion-halo-inner {
+        animation: none;
       }
     }
 
@@ -1876,16 +2117,17 @@
     }
 
     .invitees-section .section-head {
-      margin-bottom: 18px;
+      margin-bottom: clamp(18px, 2.5vw, 28px);
     }
 
-    .invitees-section .section-title {
-      font-size: clamp(2rem, 3.8vw, 3rem);
-      color: var(--emerald-deep);
-    }
-
-    .invitees-section .section-title em {
-      color: var(--brass);
+    .invitees-subtitle {
+      margin-top: 14px;
+      font-family: var(--font-editorial);
+      font-size: clamp(1.3rem, 1.8vw, 1.625rem);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--emerald);
+      letter-spacing: 0.02em;
     }
 
     .invitees-globe-stage {
@@ -1928,10 +2170,10 @@
       appearance: none;
       background: transparent;
       border: none;
-      padding: 4px 8px;
+      padding: 5px 10px;
       color: var(--emerald-deep);
       font-family: var(--font-display);
-      font-size: clamp(0.88rem, 1.35vw, 1.12rem);
+      font-size: clamp(1.05rem, 1.55vw, 1.35rem);
       font-weight: 600;
       letter-spacing: 0.01em;
       white-space: nowrap;
@@ -1958,11 +2200,13 @@
     .globe-popup {
       position: absolute;
       z-index: 50;
-      width: min(310px, calc(100% - 24px));
+      width: max-content;
+      min-width: 300px;
+      max-width: min(490px, calc(100% - 24px));
       background: rgba(255, 253, 248, 0.98);
       border: 1px solid var(--brass);
       border-radius: var(--radius-md);
-      padding: 18px 20px 18px;
+      padding: 20px 24px 20px;
       box-shadow: 0 20px 44px -12px rgba(11, 46, 34, 0.28), 0 0 0 1px rgba(201, 164, 85, 0.22);
       text-align: left;
       pointer-events: auto;
@@ -1998,9 +2242,9 @@
     }
 
     .globe-popup-eyebrow {
-      font-size: 0.6rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--saffron);
       margin-bottom: 5px;
@@ -2008,33 +2252,35 @@
 
     .globe-popup-name {
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-size: clamp(1.42rem, 1.9vw, 1.75rem);
       font-weight: 600;
       color: var(--emerald-deep);
       line-height: 1.24;
-      padding-right: 28px;
-      margin-bottom: 9px;
-    }
-
-    .globe-popup-rule {
-      width: 44px;
-      height: 1px;
-      background: linear-gradient(90deg, var(--brass), transparent);
+      padding-right: 30px;
       margin-bottom: 10px;
     }
 
+    .globe-popup-rule {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--brass), transparent);
+      margin-bottom: 12px;
+    }
+
     .globe-popup-role {
-      font-size: 0.88rem;
+      font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.48;
+      line-height: 1.52;
+      white-space: pre-line;
     }
 
     .globe-popup-org {
-      font-size: 0.82rem;
+      font-size: clamp(1rem, 1.15vw, 1.125rem);
       color: var(--ink-muted);
-      line-height: 1.45;
-      margin-top: 4px;
+      line-height: 1.5;
+      margin-top: 6px;
+      white-space: pre-line;
     }
 
     .globe-popup-org[hidden] {
@@ -2042,14 +2288,14 @@
     }
 
     .invitees-caption {
-      max-width: 660px;
-      margin: 10px auto 0;
+      max-width: 720px;
+      margin: 22px auto 0;
       text-align: center;
       font-family: var(--font-editorial);
-      font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+      font-size: clamp(1.2rem, 1.65vw, 1.45rem);
       font-style: italic;
       color: var(--ink-muted);
-      line-height: 1.55;
+      line-height: 1.62;
     }
 
     @media (max-width: 640px) {
@@ -2057,13 +2303,14 @@
         height: 390px;
       }
       .globe-name-btn {
-        font-size: 0.8rem;
+        font-size: 0.9rem;
         padding: 4px 6px;
       }
       .globe-popup {
         position: relative;
         left: auto !important;
         top: auto !important;
+        min-width: 0;
         width: 100%;
         max-width: 380px;
         margin: 12px auto 0;
@@ -2110,26 +2357,25 @@
     .venue-card {
       max-width: 900px;
       margin: 0 auto;
-      background: var(--ivory-card);
-      border: 1px solid var(--brass);
-      border-radius: var(--radius);
-      padding: 10px;
-      box-shadow: var(--shadow-card);
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
     }
 
     .venue-inner {
-      border: 1px solid rgba(181, 139, 59, 0.4);
-      padding: clamp(28px, 4.5vw, 44px) clamp(20px, 4vw, 40px);
+      border: none;
+      padding: 8px 0 0;
       text-align: center;
     }
 
     .venue-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: clamp(24px, 3vw, 38px);
       text-align: center;
-      margin-bottom: 26px;
-      padding-bottom: 26px;
+      margin-bottom: 36px;
+      padding-bottom: 34px;
       border-bottom: 1px solid var(--brass-soft);
     }
 
@@ -2158,49 +2404,168 @@
     }
 
     .venue-item-label {
-      font-size: 0.66rem;
+      font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--saffron);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .venue-item-val {
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: clamp(1.12rem, 1.45vw, 1.32rem);
       font-weight: 600;
       color: var(--emerald-deep);
-      line-height: 1.35;
+      line-height: 1.45;
+    }
+
+    @keyframes venueSheen {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      45%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+
+    @keyframes logoFloatPulse {
+      0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 14px rgba(242, 215, 142, 0.72); }
+      50% { transform: translateY(-2px) scale(1.05); box-shadow: 0 0 22px rgba(242, 215, 142, 0.95); }
     }
 
     .venue-note {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 14px;
       max-width: 100%;
-      background: var(--ivory);
-      border: 1px solid var(--brass-hair);
-      border-radius: var(--radius);
-      padding: 11px 18px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--emerald-deep);
-      margin-bottom: 28px;
+      margin-bottom: 34px;
+      padding: 16px 30px;
+      background: linear-gradient(135deg, #082319 0%, #154E3A 52%, #0B2E22 100%);
+      border: 1.5px solid rgba(229, 195, 116, 0.78);
+      border-radius: 8px;
+      color: #FAF6EE;
+      text-decoration: none;
       text-align: left;
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      box-shadow:
+        0 16px 36px -10px rgba(11, 46, 34, 0.36),
+        0 0 24px rgba(201, 164, 85, 0.28),
+        inset 0 1px 0 rgba(255, 246, 214, 0.25);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
+
+    .venue-note.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .venue-note:hover {
-      border-color: var(--brass);
-      background: var(--ivory-card);
-      transform: translateY(-1px);
+      transform: translateY(-3px);
+      border-color: #F4DA94;
+      box-shadow:
+        0 22px 44px -10px rgba(11, 46, 34, 0.44),
+        0 0 34px rgba(231, 198, 117, 0.55),
+        inset 0 1px 0 rgba(255, 246, 214, 0.42);
     }
-    .venue-note svg {
+
+    .venue-note-sheen-wrap {
+      position: absolute;
+      inset: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .venue-note-sheen-wrap::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 244, 204, 0.24), transparent);
+      animation: venueSheen 4.5s ease-in-out infinite;
+    }
+
+    .venue-note-canvas {
+      position: absolute;
+      inset: -16px;
+      width: calc(100% + 32px);
+      height: calc(100% + 32px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .venue-note-logo {
+      position: relative;
+      z-index: 3;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      padding: 2px;
+      background: #FFFFFF;
+      border: 1.5px solid #F2D78E;
+      flex-shrink: 0;
+      animation: logoFloatPulse 3.2s ease-in-out infinite;
+    }
+
+    .venue-note-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .venue-note-text {
+      position: relative;
+      z-index: 3;
+      font-family: var(--font-display);
+      font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+      font-weight: 600;
+      color: #FAF6EE;
+      letter-spacing: 0.015em;
+      line-height: 1.35;
+      text-shadow: 0 0 14px rgba(242, 215, 142, 0.28);
+    }
+
+    .venue-note-arrow {
+      position: relative;
+      z-index: 3;
       width: 18px;
       height: 18px;
-      color: var(--saffron);
+      color: #F2D78E;
       flex-shrink: 0;
+      transition: transform 0.26s ease;
+    }
+
+    .venue-note:hover .venue-note-arrow {
+      transform: translateX(4px);
+    }
+
+    @media (max-width: 640px) {
+      .venue-note {
+        padding: 14px 18px;
+        gap: 11px;
+      }
+      .venue-note-logo {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .venue-note {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .venue-note-sheen-wrap::before,
+      .venue-note-logo {
+        animation: none;
+      }
     }
 
     .action-cluster {
@@ -2227,7 +2592,7 @@
       background: var(--emerald-deep);
       color: var(--ivory);
       border-top: 2px solid var(--brass);
-      padding: 52px 0 42px;
+      padding: clamp(36px, 4vw, 48px) 0 clamp(28px, 3.2vw, 38px);
       text-align: center;
     }
 
@@ -2247,20 +2612,20 @@
     .footer-tagline {
       font-family: var(--font-editorial);
       font-style: italic;
-      font-size: 1.65rem;
+      font-size: clamp(1.45rem, 2.1vw, 1.75rem);
       color: var(--brass-light);
       margin-bottom: 8px;
     }
 
     .footer-host {
-      font-size: 0.88rem;
-      color: rgba(250, 246, 238, 0.8);
+      font-size: clamp(0.95rem, 1.15vw, 1.0625rem);
+      color: rgba(250, 246, 238, 0.85);
       margin-bottom: 24px;
     }
 
     .footer-copy {
       margin-top: 26px;
-      font-size: 0.72rem;
+      font-size: clamp(0.8125rem, 0.92vw, 0.875rem);
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: rgba(250, 246, 238, 0.55);
@@ -2329,9 +2694,9 @@
       border-radius: var(--radius);
       padding: 14px 16px;
       margin: 18px 0 22px;
-      font-size: 0.88rem;
+      font-size: 1rem;
       color: var(--emerald-deep);
-      line-height: 1.55;
+      line-height: 1.6;
       text-align: left;
     }
 
@@ -2354,7 +2719,7 @@
       border: 1px solid var(--brass);
       border-radius: var(--radius);
       padding: 12px 22px;
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -2541,7 +2906,63 @@
 
         <p class="hero-host">Rebuild India Foundation</p>
         <p class="hero-invite-line">warmly invites you to</p>
-        <h2 class="hero-title">Rebuild India <em>Parva 2026</em></h2>
+        <div class="hero-title-plaque">
+          <svg class="title-cartouche-svg" viewBox="0 0 600 220" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cartoucheFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.96" />
+                <stop offset="55%" stop-color="#FAF3E5" stop-opacity="0.94" />
+                <stop offset="100%" stop-color="#F5E9D3" stop-opacity="0.92" />
+              </linearGradient>
+              <linearGradient id="cartoucheGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E5C374" />
+                <stop offset="50%" stop-color="#B58B3B" />
+                <stop offset="100%" stop-color="#EAD08E" />
+              </linearGradient>
+              <linearGradient id="cartoucheSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0" />
+                <stop offset="45%" stop-color="#FFF6D6" stop-opacity="0.58" />
+                <stop offset="55%" stop-color="#FFE9A3" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#FFFDF8" stop-opacity="0" />
+              </linearGradient>
+              <clipPath id="cartoucheClip">
+                <path d="M300 6 C332 18, 378 24, 438 26 C492 28, 524 44, 536 72 C568 78, 592 93, 592 110 C592 127, 568 142, 536 148 C524 176, 492 192, 438 194 C378 196, 332 202, 300 214 C268 202, 222 196, 162 194 C108 192, 76 176, 64 148 C32 142, 8 127, 8 110 C8 93, 32 78, 64 72 C76 44, 108 28, 162 26 C222 24, 268 18, 300 6 Z" />
+              </clipPath>
+            </defs>
+
+            <!-- Outer Scalloped Indian Mehraab Cartouche -->
+            <path
+              d="M300 6 C332 18, 378 24, 438 26 C492 28, 524 44, 536 72 C568 78, 592 93, 592 110 C592 127, 568 142, 536 148 C524 176, 492 192, 438 194 C378 196, 332 202, 300 214 C268 202, 222 196, 162 194 C108 192, 76 176, 64 148 C32 142, 8 127, 8 110 C8 93, 32 78, 64 72 C76 44, 108 28, 162 26 C222 24, 268 18, 300 6 Z"
+              fill="url(#cartoucheFill)"
+              stroke="url(#cartoucheGold)"
+              stroke-width="2.4"
+            />
+
+            <!-- Animated Golden Light Sheen Sweeping Inside Cartouche -->
+            <g clip-path="url(#cartoucheClip)">
+              <rect x="-220" y="-20" width="180" height="260" fill="url(#cartoucheSheen)" transform="skewX(-20)">
+                <animate attributeName="x" values="-220;760;760" keyTimes="0;0.45;1" dur="4.2s" repeatCount="indefinite" />
+              </rect>
+            </g>
+
+            <!-- Delicate Inner Filigree Border -->
+            <path
+              d="M300 14 C330 25, 374 31, 434 33 C484 35, 514 49, 525 76 C554 82, 576 95, 576 110 C576 125, 554 138, 525 144 C514 171, 484 185, 434 187 C374 189, 330 195, 300 206 C270 195, 226 189, 166 187 C116 185, 86 171, 75 144 C46 138, 24 125, 24 110 C24 95, 46 82, 75 76 C86 49, 116 35, 166 33 C226 31, 270 25, 300 14 Z"
+              fill="none"
+              stroke="rgba(181, 139, 59, 0.52)"
+              stroke-width="1.1"
+            />
+          </svg>
+
+          <h2 class="hero-title">Rebuild India <em>Parva 2026</em></h2>
+
+          <svg class="title-cartouche-lotus" viewBox="0 0 28 16" fill="currentColor" aria-hidden="true">
+            <path d="M14 1C16.2 4.5 16.5 8.5 14 12C11.5 8.5 11.8 4.5 14 1Z" />
+            <path d="M12.5 12.2C8.5 11.5 5 8.8 3.5 5.2C7.2 6.2 10.6 8.6 12.5 12.2Z" opacity="0.88" />
+            <path d="M15.5 12.2C19.5 11.5 23 8.8 24.5 5.2C20.8 6.2 17.4 8.6 15.5 12.2Z" opacity="0.88" />
+            <circle cx="14" cy="14" r="1.2" />
+          </svg>
+        </div>
         <p class="hero-tagline">Together, we will Rebuild India</p>
 
         <div class="hero-meta-bar">
@@ -2555,18 +2976,32 @@
           </div>
         </div>
 
-        <a
-          class="hero-app-cta"
-          href="https://play.google.com/store/apps/details?id=com.rebuildindia.app&pcampaignid=web_share"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="hero-app-cta-dot" aria-hidden="true"></span>
-          <span>Please confirm by registering in the Rebuild India app</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </a>
+        <div class="hero-invite-seal" id="hero-invite-seal">
+          <div class="hero-floating-companion" id="hero-floating-companion">
+            <canvas class="hero-orbit-canvas" id="hero-orbit-canvas" aria-hidden="true"></canvas>
+            <button
+              type="button"
+              class="hero-orbital-logo-btn"
+              id="hero-orbital-logo-btn"
+              aria-label="Reveal Rebuild India app registration invitation"
+              aria-expanded="false"
+              aria-controls="hero-reveal-link"
+            >
+              <img src="logo.jpg" alt="Rebuild India Logo" />
+            </button>
+          </div>
+
+          <a
+            class="hero-reveal-link"
+            id="hero-reveal-link"
+            href="https://play.google.com/store/apps/details?id=com.rebuildindia.app&pcampaignid=web_share"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="hero-reveal-link-text">Please confirm by registering in the Rebuild India app</span>
+            <span class="hero-reveal-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -2620,23 +3055,36 @@
               <span class="folio-corner br" aria-hidden="true"></span>
 
               <div class="guest-portrait-stage">
-                <div class="guest-portrait-frame">
-                  <div class="guest-portrait-inner">
-                    <img
-                      class="guest-portrait"
-                      src="Venkteshmurthysir.jpg"
-                      alt="Sri Venkatesh Murthy"
-                      loading="lazy"
-                    />
+                <div class="guest-medallion-wrap">
+                  <svg class="guest-medallion-halo" viewBox="0 0 264 264" fill="none" aria-hidden="true">
+                    <circle cx="132" cy="132" r="127" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 6" opacity="0.65" />
+                    <circle cx="132" cy="5" r="2.6" fill="currentColor" />
+                    <circle cx="259" cy="132" r="2.6" fill="currentColor" />
+                    <circle cx="132" cy="259" r="2.6" fill="currentColor" />
+                    <circle cx="5" cy="132" r="2.6" fill="currentColor" />
+                    <circle cx="222" cy="42" r="1.8" fill="currentColor" opacity="0.7" />
+                    <circle cx="222" cy="222" r="1.8" fill="currentColor" opacity="0.7" />
+                    <circle cx="42" cy="222" r="1.8" fill="currentColor" opacity="0.7" />
+                    <circle cx="42" cy="42" r="1.8" fill="currentColor" opacity="0.7" />
+                  </svg>
+                  <span class="guest-medallion-halo-inner" aria-hidden="true"></span>
+                  <div class="guest-portrait-frame">
+                    <div class="guest-portrait-inner">
+                      <img
+                        class="guest-portrait"
+                        src="Venkteshmurthysir.jpg"
+                        alt="Sri Venkatesh Murthy"
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div class="guest-info">
-                <p class="guest-eyebrow">Chief Guest</p>
-                <h3 class="guest-name">Sri Venkatesh Murthy</h3>
+                <h3 class="guest-name"><em>Sri</em> Venkatesh Murthy</h3>
                 <div class="guest-ornament" aria-hidden="true"><span class="guest-ornament-diamond"></span></div>
-                <p class="guest-role">Founder and Chief Mentor<br />Youth for Seva</p>
+                <p class="guest-role">Founder and Chief Mentor, Youth for Seva</p>
               </div>
             </div>
           </article>
@@ -2649,21 +3097,34 @@
               <span class="folio-corner br" aria-hidden="true"></span>
 
               <div class="guest-portrait-stage">
-                <div class="guest-portrait-frame">
-                  <div class="guest-portrait-inner">
-                    <img
-                      class="guest-portrait"
-                      src="Naveennagappasir.jpg"
-                      alt="Capt. Naveen Nagappa (Retd.)"
-                      loading="lazy"
-                    />
+                <div class="guest-medallion-wrap">
+                  <svg class="guest-medallion-halo" viewBox="0 0 264 264" fill="none" aria-hidden="true">
+                    <circle cx="132" cy="132" r="127" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 6" opacity="0.65" />
+                    <circle cx="132" cy="5" r="2.6" fill="currentColor" />
+                    <circle cx="259" cy="132" r="2.6" fill="currentColor" />
+                    <circle cx="132" cy="259" r="2.6" fill="currentColor" />
+                    <circle cx="5" cy="132" r="2.6" fill="currentColor" />
+                    <circle cx="222" cy="42" r="1.8" fill="currentColor" opacity="0.7" />
+                    <circle cx="222" cy="222" r="1.8" fill="currentColor" opacity="0.7" />
+                    <circle cx="42" cy="222" r="1.8" fill="currentColor" opacity="0.7" />
+                    <circle cx="42" cy="42" r="1.8" fill="currentColor" opacity="0.7" />
+                  </svg>
+                  <span class="guest-medallion-halo-inner" aria-hidden="true"></span>
+                  <div class="guest-portrait-frame">
+                    <div class="guest-portrait-inner">
+                      <img
+                        class="guest-portrait"
+                        src="Naveennagappasir.jpg"
+                        alt="Capt. Naveen Nagappa (Retd.)"
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div class="guest-info">
-                <p class="guest-eyebrow">Chief Guest</p>
-                <h3 class="guest-name">Capt. Naveen Nagappa (Retd.)</h3>
+                <h3 class="guest-name"><em>Capt.</em> Naveen Nagappa (Retd.)</h3>
                 <div class="guest-ornament" aria-hidden="true"><span class="guest-ornament-diamond"></span></div>
                 <p class="guest-role">Sena Medal Awardee<br />13 JAK Rifles<br />Kargil War Veteran</p>
               </div>
@@ -2728,70 +3189,73 @@
                   <div class="shelf-row" role="group" aria-label="Pocket Editions 1 to 7">
                     <span class="shelf-flank gilt" aria-hidden="true"></span>
 
-                    <button type="button" class="pocket-book cover-1" aria-pressed="false" aria-label="Pocket Edition 01">
+                    <button type="button" class="pocket-book cover-1" aria-pressed="false" aria-label="RIMA">
                       <span class="book-roman">I</span>
                       <svg class="book-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <path d="M12 20V10M12 14c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z" />
+                        <circle cx="12" cy="6" r="2.2" />
+                        <circle cx="6" cy="17" r="2.2" />
+                        <circle cx="18" cy="17" r="2.2" />
+                        <path d="M10.8 8l-3.6 7M13.2 8l3.6 7M8.2 17h7.6" />
                       </svg>
-                      <span class="book-edition">Edition 01</span>
+                      <span class="book-edition">RIMA</span>
                       <span class="book-author">V. Murthy</span>
                     </button>
 
-                    <button type="button" class="pocket-book cover-2" aria-pressed="false" aria-label="Pocket Edition 02">
+                    <button type="button" class="pocket-book cover-2" aria-pressed="false" aria-label="Exam Excellence">
                       <span class="book-roman">II</span>
                       <svg class="book-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <circle cx="12" cy="12" r="4.5" />
-                        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" />
+                        <path d="M2 10l10-5 10 5-10 5-10-5z" />
+                        <path d="M6 12.5v4.5c0 1.8 2.7 3 6 3s6-1.2 6-3v-4.5" />
+                        <path d="M20 11v5" />
                       </svg>
-                      <span class="book-edition">Edition 02</span>
+                      <span class="book-edition">Exam Excellence</span>
                       <span class="book-author">V. Murthy</span>
                     </button>
 
-                    <button type="button" class="pocket-book cover-3" aria-pressed="false" aria-label="Pocket Edition 03">
+                    <button type="button" class="pocket-book cover-3" aria-pressed="false" aria-label="Becoming a Doctor">
                       <span class="book-roman">III</span>
                       <svg class="book-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <circle cx="12" cy="12" r="8.5" />
-                        <ellipse cx="12" cy="12" rx="4" ry="8.5" />
-                        <path d="M3.5 12h17" />
+                        <rect x="4" y="4" width="16" height="16" rx="2.5" />
+                        <path d="M12 8v8M8 12h8" />
                       </svg>
-                      <span class="book-edition">Edition 03</span>
+                      <span class="book-edition">Becoming a Doctor</span>
                       <span class="book-author">V. Murthy</span>
                     </button>
 
-                    <button type="button" class="pocket-book cover-4" aria-pressed="false" aria-label="Pocket Edition 04">
+                    <button type="button" class="pocket-book cover-4" aria-pressed="false" aria-label="The Compass Within">
                       <span class="book-roman">IV</span>
-                      <svg class="book-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <path d="M2 6s3-1.5 10 0 10 0 10 0v12s-3-1.5-10 0-10 0-10 0V6zM12 6v12" />
-                      </svg>
-                      <span class="book-edition">Edition 04</span>
-                      <span class="book-author">V. Murthy</span>
-                    </button>
-
-                    <button type="button" class="pocket-book cover-5" aria-pressed="false" aria-label="Pocket Edition 05">
-                      <span class="book-roman">V</span>
-                      <svg class="book-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <path d="M12 3c2 2.5 2 4.5 0 6.5-2-2-2-4 0-6.5zM5 14h14l-2 5H7l-2-5z" />
-                      </svg>
-                      <span class="book-edition">Edition 05</span>
-                      <span class="book-author">V. Murthy</span>
-                    </button>
-
-                    <button type="button" class="pocket-book cover-6" aria-pressed="false" aria-label="Pocket Edition 06">
-                      <span class="book-roman">VI</span>
                       <svg class="book-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                         <circle cx="12" cy="12" r="8.5" />
                         <polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6" />
                       </svg>
-                      <span class="book-edition">Edition 06</span>
+                      <span class="book-edition">The Compass Within</span>
                       <span class="book-author">V. Murthy</span>
                     </button>
 
-                    <button type="button" class="pocket-book cover-7" aria-pressed="false" aria-label="Pocket Edition 07">
+                    <button type="button" class="pocket-book cover-5" aria-pressed="false" aria-label="Together We Will Rebuild India">
+                      <span class="book-roman">V</span>
+                      <svg class="book-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M12 3c2 2.5 2 4.5 0 6.5-2-2-2-4 0-6.5zM5 14h14l-2 5H7l-2-5z" />
+                      </svg>
+                      <span class="book-edition">Together We Will Rebuild India</span>
+                      <span class="book-author">V. Murthy</span>
+                    </button>
+
+                    <button type="button" class="pocket-book cover-6" aria-pressed="false" aria-label="Karmayogi Abhyudaya">
+                      <span class="book-roman">VI</span>
+                      <svg class="book-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 5v3M5.6 10.6l2.1 2.1M18.4 10.6l-2.1 2.1" />
+                      </svg>
+                      <span class="book-edition">Karmayogi Abhyudaya</span>
+                      <span class="book-author">V. Murthy</span>
+                    </button>
+
+                    <button type="button" class="pocket-book cover-7" aria-pressed="false" aria-label="Rebuild India">
                       <span class="book-roman">VII</span>
                       <svg class="book-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 5v4" />
+                        <path d="M12 20V10M12 14c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z" />
                       </svg>
-                      <span class="book-edition">Edition 07</span>
+                      <span class="book-edition">Rebuild India</span>
                       <span class="book-author">V. Murthy</span>
                     </button>
 
@@ -2804,7 +3268,7 @@
 
             <div class="prog-content">
               <p class="launch-kicker">Launch 02</p>
-              <h3 class="launch-title">Release of the Rebuild India Ecosystem Books</h3>
+              <h3 class="launch-title">Release of the Rebuild India<br />Ecosystem Books</h3>
               <p class="launch-desc">
                 7 pocket editions by Dr. Varun Murthy &mdash; thoughtfully crafted compact guides, officially unveiled during the ceremony.
               </p>
@@ -2824,8 +3288,9 @@
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Distinguished Presence</span>
-          <h2 class="section-title" id="invitees-heading">Galaxy of Leaders &amp; <em>Change Makers</em></h2>
+          <h2 class="section-title" id="invitees-heading">Special <em>Invitees</em></h2>
           <div class="ornament-rule" aria-hidden="true"><span class="ornament-diamond"></span></div>
+          <p class="invitees-subtitle">Galaxy of Leaders &amp; Change Makers</p>
         </div>
 
         <div class="invitees-globe-stage" id="invitees-globe-stage" aria-label="Interactive 3D Celestial Name Globe">
@@ -2891,22 +3356,26 @@
                   </svg>
                 </div>
                 <p class="venue-item-label">Venue</p>
-                <p class="venue-item-val">Noble International School, Marenahalli, Bagaluru, Bengaluru</p>
+                <p class="venue-item-val">Noble International School,<br />Marenahalli, Bagaluru,<br />Bengaluru</p>
               </div>
             </div>
 
             <a
               class="venue-note"
+              id="venue-note-cta"
               href="https://play.google.com/store/apps/details?id=com.rebuildindia.app&pcampaignid=web_share"
               target="_blank"
               rel="noopener noreferrer"
-              style="text-decoration:none;color:inherit;"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <rect x="6" y="2" width="12" height="20" rx="2" />
-                <path d="M11 18h2" />
+              <span class="venue-note-sheen-wrap" aria-hidden="true"></span>
+              <canvas class="venue-note-canvas" id="venue-note-canvas" aria-hidden="true"></canvas>
+              <span class="venue-note-logo" aria-hidden="true">
+                <img src="logo.jpg" alt="" />
+              </span>
+              <span class="venue-note-text">Please confirm by registering in the Rebuild India app</span>
+              <svg class="venue-note-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-              <span>Please confirm by registering in the Rebuild India app</span>
             </a>
 
             <div class="action-cluster">
@@ -2969,7 +3438,7 @@
         <button type="button" class="modal-close" id="rsvp-modal-close" aria-label="Close modal">&times;</button>
         <p class="section-eyebrow" style="margin-bottom:6px;">Registration</p>
         <h3 class="launch-title" id="rsvp-modal-title" style="margin-bottom:10px;">Confirm via Rebuild India App</h3>
-        <p style="font-size:0.9rem;color:var(--ink-muted);line-height:1.58;">
+        <p style="font-size:1.02rem;color:var(--ink-muted);line-height:1.62;">
           Please confirm your attendance by registering in the <strong>Rebuild India app</strong>, launching during the ceremony.
         </p>
 
@@ -3010,25 +3479,26 @@
 
         const ctx = bgCanvas.getContext('2d');
         const invitees = [
-          { name: 'Mr. Chandan V. K.', role: 'Marketing & Business Development Manager', org: '' },
-          { name: 'Mr. Suresh Kumar', role: 'Education & Technology Entrepreneur', org: '' },
-          { name: 'Dr. Sonia Tikku Suresh', role: 'Education & Technology Entrepreneur', org: '' },
-          { name: 'Dr. Raju C.', role: 'Education Leader & Former Corporate CEO', org: '' },
-          { name: 'Mrs. Shailaja', role: 'School Principal', org: '' },
-          { name: 'Ms. Preethi Sonallini', role: 'Parenting Coach', org: '' },
-          { name: 'Mr. Madesha V.', role: 'Academic Director', org: '' },
-          { name: 'Mr. Karanam R. Naveen (Vedansh)', role: 'Educator, Author & Education Entrepreneur', org: '' },
-          { name: 'Mr. Shashi Kumar', role: 'Vice Principal', org: '' },
-          { name: 'Ms. Agila Govindaraj', role: 'Director of Academics & Administration', org: '' },
-          { name: 'Dr. Hariharan Narayanan', role: 'Educationist, Academic Leader & International Professor', org: '' },
-          { name: 'Mr. Rakesh Gowda R. C.', role: 'Optometrist & Vision Care Specialist', org: '' },
-          { name: 'Mr. Sathish B. S.', role: 'Technology Entrepreneur & Business Leader', org: '' },
-          { name: 'Mr. Suresh Omkar', role: 'Travel Entrepreneur', org: '' },
-          { name: 'Ms. Jayamma Siddaiah', role: 'Business Leader', org: 'MGSKDP Global Solutions Pvt. Ltd.' },
-          { name: 'Ms. Shobha K. S.', role: 'Managing Director', org: '' },
-          { name: 'Ms. Surekha', role: 'Business Analyst', org: '' },
-          { name: 'Mr. Arvind', role: 'Software Engineer', org: '' },
-          { name: 'Mr. Sunil Kumar', role: 'Delivery Manager', org: 'TestYantra Software Solutions Pvt. Ltd.' }
+          { name: 'Mr. Chandan V K', role: 'Assistant Manager – Marketing & Business Development', org: 'Rainbow Hospitals, Hebbal' },
+          { name: 'Suresh Kumar', role: 'Founder | Co-Founder', org: 'Sosh Education Consulting | Neeson Technologies' },
+          { name: 'Dr. Sonia Tikku Suresh', role: 'Founder | Co-Founder', org: 'Neeson Technologies | Sosh Education' },
+          { name: 'Dr.Raju C', role: 'Former CEO – Narayana Group | Principal', org: 'Sri Umamaheshwari International School, Lingasugur, Bengaluru' },
+          { name: 'Mrs .Shailaja', role: 'Principal', org: 'Sheshadripuram High School, Yelahanka' },
+          { name: 'Preethi Sonallini', role: 'Parenting Coach', org: '' },
+          { name: 'Madesha V', role: 'Academic Director', org: 'Green City Degree College, Bengaluru' },
+          { name: 'Karanam R Naveen', role: 'Teacher, Resource Person & Author | Founder & Chairman', org: 'Vedansh Academy Private Limited' },
+          { name: 'Mr. Shashi kumar', role: 'Vice Principal', org: 'Green City College' },
+          { name: 'Agila Govindaraj', role: 'Director – Academics & Administration', org: 'Eagleton International School' },
+          { name: 'Dr. Hariharan Narayanan. Ph. D.', role: 'Founder & Director | Adjunct Professor | External Moderator', org: 'Shri Academy | Botho University, Botswana | University of Namibia' },
+          { name: 'RAKESH GOWDA R.C', role: 'Eye Specialist (M.Optom)', org: 'Vision Bureau' },
+          { name: 'Sathish BS', role: 'Founder, CEO & Director', org: 'Bharat Dome Innovations Pvt. Ltd.' },
+          { name: 'Suresh Omkar', role: 'Travel Entrepreneur', org: '' },
+          { name: 'Shobha K S', role: 'Managing Director', org: 'Jayamma Siddaiah MGSKDP Global Solutions Pvt. Ltd.' },
+          { name: 'Surekha', role: 'Business Analyst', org: 'Jayamma Siddaiah MGSKDP Global Solutions Pvt. Ltd.' },
+          { name: 'Arvind', role: 'Software Engineer', org: 'Jayamma Siddaiah MGSKDP Global Solutions Pvt. Ltd.' },
+          { name: 'Sunil Kumar', role: 'Delivery Manager', org: 'TestYantra Software Solutions Pvt. Ltd.' },
+          { name: 'Mrs.Gazal Raina', role: 'Social Impact & CSR Leader', org: '' },
+          { name: 'Mr.Nav Kishley', role: 'Founder & CEO', org: 'Poornakala – The Art Village' }
         ];
 
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3087,16 +3557,30 @@
           if (window.innerWidth <= 640) return;
           const w = stage.clientWidth;
           const h = stage.clientHeight;
-          const popW = popup.offsetWidth || 300;
-          const popH = popup.offsetHeight || 160;
+          const popW = popup.offsetWidth || 380;
+          const popH = popup.offsetHeight || 150;
           const cx = w * 0.5 + node.px;
           const cy = h * 0.5 + node.py;
-          let left = cx + 22;
-          if (left + popW > w - 12) {
-            left = cx - popW - 22;
+          const halfNameW = (node.btn.offsetWidth || 120) * 0.5;
+
+          let left;
+          let top;
+
+          if (cx + halfNameW + 18 + popW <= w - 12) {
+            left = cx + halfNameW + 18;
+            top = cy - popH * 0.5;
+          } else if (cx - halfNameW - 18 - popW >= 12) {
+            left = cx - halfNameW - 18 - popW;
+            top = cy - popH * 0.5;
+          } else {
+            left = cx - popW * 0.5;
+            top = cy + 32;
+            if (top + popH > h - 12) {
+              top = cy - popH - 30;
+            }
           }
+
           left = Math.max(12, Math.min(w - popW - 12, left));
-          let top = cy - popH * 0.5;
           top = Math.max(12, Math.min(h - popH - 12, top));
           popup.style.left = left.toFixed(0) + 'px';
           popup.style.top = top.toFixed(0) + 'px';
@@ -3349,6 +3833,340 @@
       })();
 
       /* =========================================================================
+         SECTION 3B — HERO SCROLL-FOLLOWING FLOATING LOGO & POPUP
+      ========================================================================= */
+      (function initHeroScrollLogo() {
+        const seal = document.getElementById('hero-invite-seal');
+        const companion = document.getElementById('hero-floating-companion');
+        const canvas = document.getElementById('hero-orbit-canvas');
+        const logoBtn = document.getElementById('hero-orbital-logo-btn');
+        const revealLink = document.getElementById('hero-reveal-link');
+        if (!seal || !companion || !canvas || !logoBtn || !revealLink) return;
+
+        const ctx = canvas.getContext('2d');
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let curX = window.innerWidth * 0.5;
+        let curY = 500;
+        let prevX = curX;
+        let prevY = curY;
+        let scrollVel = 0;
+        let lastScrollY = window.scrollY;
+        let initialized = false;
+        let rafId = null;
+
+        const sparkles = Array.from({ length: 10 }, (_, idx) => {
+          const ang = (idx / 10) * Math.PI * 2;
+          const dist = 34 + (idx % 3) * 7;
+          return {
+            ox: Math.cos(ang) * dist,
+            oy: Math.sin(ang) * dist,
+            phase: idx * 1.25,
+            size: 1.2 + (idx % 3) * 0.45
+          };
+        });
+
+        function getTargetPosition() {
+          const marginX = window.innerWidth <= 640 ? 38 : 52;
+          const minY = window.innerWidth <= 640 ? 110 : 128;
+          const maxY = window.innerHeight - (window.innerWidth <= 640 ? 48 : 60);
+          const scrollFrac = Math.min(1, Math.max(0, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)));
+          return {
+            x: window.innerWidth - marginX,
+            y: minY + (maxY - minY) * scrollFrac
+          };
+        }
+
+        function positionPopup() {
+          if (!revealLink.classList.contains('is-visible')) return;
+          const popW = revealLink.offsetWidth || 340;
+          const popH = revealLink.offsetHeight || 36;
+          const left = Math.max(12, curX - popW - 40);
+          let top = curY - popH * 0.5;
+          top = Math.max(78, Math.min(window.innerHeight - popH - 14, top));
+          revealLink.style.left = left.toFixed(0) + 'px';
+          revealLink.style.top = top.toFixed(0) + 'px';
+        }
+
+        window.addEventListener('scroll', () => {
+          const sy = window.scrollY;
+          scrollVel += (sy - lastScrollY) * 0.25;
+          scrollVel = Math.max(-18, Math.min(18, scrollVel));
+          lastScrollY = sy;
+        }, { passive: true });
+
+        function renderLogo(nowMs) {
+          const target = getTargetPosition();
+          if (!initialized) {
+            curX = target.x;
+            curY = target.y;
+            prevX = curX;
+            prevY = curY;
+            initialized = true;
+          }
+
+          scrollVel *= 0.88;
+          const tSec = nowMs * 0.001;
+          const gentleFloat = reducedMotion ? 0 : Math.sin(tSec * 1.8) * 2.5;
+
+          curX += (target.x - curX) * 0.14;
+          curY += (target.y + scrollVel - curY) * 0.14;
+
+          const drawX = curX;
+          const drawY = curY + gentleFloat;
+          companion.style.transform = `translate3d(${drawX.toFixed(1)}px, ${drawY.toFixed(1)}px, 0)`;
+
+          const vx = drawX - prevX;
+          const vy = drawY - prevY;
+          prevX = drawX;
+          prevY = drawY;
+
+          const cw = 120;
+          const ch = 120;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+            canvas.width = Math.round(cw * dpr);
+            canvas.height = Math.round(ch * dpr);
+          }
+
+          if (ctx) {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, cw, ch);
+            const cx = cw * 0.5;
+            const cy = ch * 0.5;
+
+            // Centered golden halo around the 48px logo
+            const haloAlpha = 0.45 + 0.2 * Math.sin(tSec * 2.2);
+            const grad = ctx.createRadialGradient(cx, cy, 14, cx, cy, 46);
+            grad.addColorStop(0, `rgba(242, 215, 142, ${haloAlpha.toFixed(2)})`);
+            grad.addColorStop(0.55, 'rgba(201, 164, 85, 0.22)');
+            grad.addColorStop(1, 'rgba(201, 164, 85, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 46, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Golden light trail when user scrolls
+            const speed = Math.hypot(vx, vy);
+            if (speed > 0.35) {
+              for (let i = 1; i <= 8; i++) {
+                const tx = cx - vx * i * 1.2;
+                const ty = cy - vy * i * 1.2;
+                const alpha = (1 - i / 8) * 0.45;
+                const rad = (1 - i / 8) * 4 + 1.2;
+                ctx.fillStyle = `rgba(242, 215, 142, ${alpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(tx, ty, rad, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+
+            // Sparkle particles around the logo
+            const count = window.innerWidth <= 640 ? 5 : sparkles.length;
+            for (let s = 0; s < count; s++) {
+              const sp = sparkles[s];
+              const pulse = Math.max(0, Math.sin(tSec * 2.1 + sp.phase));
+              if (pulse > 0.25) {
+                ctx.fillStyle = `rgba(255, 240, 188, ${(pulse * 0.85).toFixed(2)})`;
+                ctx.beginPath();
+                ctx.arc(cx + sp.ox, cy + sp.oy, sp.size * pulse, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          positionPopup();
+          if (!reducedMotion) {
+            rafId = requestAnimationFrame(renderLogo);
+          }
+        }
+
+        logoBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isShown = revealLink.classList.contains('is-visible');
+          if (!isShown) {
+            revealLink.classList.add('is-visible');
+            logoBtn.setAttribute('aria-expanded', 'true');
+            positionPopup();
+          } else {
+            revealLink.classList.remove('is-visible');
+            logoBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('click', (e) => {
+          if (revealLink.classList.contains('is-visible') && !revealLink.contains(e.target) && !logoBtn.contains(e.target)) {
+            revealLink.classList.remove('is-visible');
+            logoBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && revealLink.classList.contains('is-visible')) {
+            revealLink.classList.remove('is-visible');
+            logoBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        if (reducedMotion) {
+          renderLogo(0);
+          window.addEventListener('scroll', () => renderLogo(0), { passive: true });
+          window.addEventListener('resize', () => renderLogo(0));
+        } else {
+          rafId = requestAnimationFrame(renderLogo);
+        }
+
+        window.addEventListener('pagehide', () => {
+          if (rafId) cancelAnimationFrame(rafId);
+        });
+      })();
+
+      /* =========================================================================
+         SECTION 7B — VENUE ILLUMINATED INVITATION PLAQUE
+      ========================================================================= */
+      (function initVenueInvitePlaque() {
+        const plaque = document.getElementById('venue-note-cta');
+        const canvas = document.getElementById('venue-note-canvas');
+        if (!plaque || !canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let hasRevealed = false;
+        let animStarted = false;
+        let progress = 0;
+        let rafId = null;
+
+        const sparkles = Array.from({ length: 10 }, (_, idx) => ({
+          t: idx / 10,
+          phase: idx * 1.42,
+          size: 1.2 + (idx % 2) * 0.75
+        }));
+
+        function pointOnRoundedRect(w, h, r, frac) {
+          const f = ((frac % 1) + 1) % 1;
+          const sw = Math.max(0, w - 2 * r);
+          const sh = Math.max(0, h - 2 * r);
+          const cl = 0.5 * Math.PI * r;
+          const perim = 2 * sw + 2 * sh + 4 * cl;
+          let d = f * perim;
+
+          if (d <= sw) return { x: r + d, y: 0 };
+          d -= sw;
+          if (d <= cl) {
+            const a = -Math.PI * 0.5 + (d / cl) * (Math.PI * 0.5);
+            return { x: w - r + Math.cos(a) * r, y: r + Math.sin(a) * r };
+          }
+          d -= cl;
+          if (d <= sh) return { x: w, y: r + d };
+          d -= sh;
+          if (d <= cl) {
+            const a = (d / cl) * (Math.PI * 0.5);
+            return { x: w - r + Math.cos(a) * r, y: h - r + Math.sin(a) * r };
+          }
+          d -= cl;
+          if (d <= sw) return { x: w - r - d, y: h };
+          d -= sw;
+          if (d <= cl) {
+            const a = Math.PI * 0.5 + (d / cl) * (Math.PI * 0.5);
+            return { x: r + Math.cos(a) * r, y: h - r + Math.sin(a) * r };
+          }
+          d -= cl;
+          if (d <= sh) return { x: 0, y: h - r - d };
+          d -= sh;
+          const a = Math.PI + (d / cl) * (Math.PI * 0.5);
+          return { x: r + Math.cos(a) * r, y: r + Math.sin(a) * r };
+        }
+
+        function drawFrame(nowMs) {
+          const w = plaque.offsetWidth;
+          const h = plaque.offsetHeight;
+          const pad = 16;
+          const cw = w + pad * 2;
+          const ch = h + pad * 2;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+            canvas.width = Math.round(cw * dpr);
+            canvas.height = Math.round(ch * dpr);
+          }
+
+          if (ctx) {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, cw, ch);
+
+            // Travelling golden border light & comet trail
+            const trailSteps = window.innerWidth <= 640 ? 22 : 34;
+            const trailSpan = 0.16;
+            for (let i = trailSteps; i >= 0; i--) {
+              const frac = progress - (i / trailSteps) * trailSpan;
+              const p = pointOnRoundedRect(w, h, 8, frac);
+              const alpha = (1 - i / (trailSteps + 1)) * 0.78;
+              const rad = (1 - i / (trailSteps + 1)) * 3.6 + 0.9;
+              ctx.fillStyle = `rgba(244, 218, 148, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(pad + p.x, pad + p.y, rad, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Head glow on border
+            const head = pointOnRoundedRect(w, h, 8, progress);
+            const g = ctx.createRadialGradient(pad + head.x, pad + head.y, 1, pad + head.x, pad + head.y, 16);
+            g.addColorStop(0, 'rgba(255, 248, 220, 0.95)');
+            g.addColorStop(1, 'rgba(242, 215, 142, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(pad + head.x, pad + head.y, 16, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Subtle golden sparkles around the border
+            const tSec = nowMs * 0.001;
+            const count = window.innerWidth <= 640 ? 5 : sparkles.length;
+            for (let s = 0; s < count; s++) {
+              const sp = sparkles[s];
+              const pulse = Math.max(0, Math.sin(tSec * 2.1 + sp.phase));
+              if (pulse > 0.25) {
+                const p = pointOnRoundedRect(w, h, 8, sp.t);
+                ctx.fillStyle = `rgba(255, 242, 194, ${(pulse * 0.75).toFixed(2)})`;
+                ctx.beginPath();
+                ctx.arc(pad + p.x, pad + p.y, sp.size * pulse, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          if (!reducedMotion) {
+            progress = (progress + (window.innerWidth <= 640 ? 0.0014 : 0.0018)) % 1;
+            rafId = requestAnimationFrame(drawFrame);
+          }
+        }
+
+        function revealAndStart() {
+          if (hasRevealed) return;
+          hasRevealed = true;
+          plaque.classList.add('is-revealed');
+          if (!animStarted && !reducedMotion) {
+            animStarted = true;
+            rafId = requestAnimationFrame(drawFrame);
+          }
+        }
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) {
+              revealAndStart();
+              io.disconnect();
+            }
+          }, { threshold: 0.2 });
+          io.observe(plaque);
+        } else {
+          revealAndStart();
+        }
+
+        window.addEventListener('pagehide', () => {
+          if (rafId) cancelAnimationFrame(rafId);
+        });
+      })();
+
+      /* =========================================================================
          MOBILE NAVIGATION DRAWER
       ========================================================================= */
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -3425,20 +4243,41 @@
       }
 
       /* =========================================================================
-         SECTION 1 — ENTRANCE GATE OPEN
+         SECTION 1 — ENTRANCE GATE OPEN (ALWAYS START AT COVER PAGE & TOP)
       ========================================================================= */
       const gateEl = document.getElementById('entrance-gate');
       const openBtn = document.getElementById('open-invitation-btn');
       let gateTimer = null;
 
+      function resetToCoverTop() {
+        clearTimeout(gateTimer);
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        if (gateEl) {
+          gateEl.classList.remove('is-opening', 'is-hidden');
+        }
+        document.body.classList.add('gate-locked');
+      }
+
+      resetToCoverTop();
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+          resetToCoverTop();
+        }
+      });
+
       if (gateEl && openBtn) {
         openBtn.addEventListener('click', () => {
           if (gateEl.classList.contains('is-opening')) return;
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
           gateEl.classList.add('is-opening');
           clearTimeout(gateTimer);
           gateTimer = setTimeout(() => {
             gateEl.classList.add('is-hidden');
             document.body.classList.remove('gate-locked');
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
           }, 1200);
         });
       }
@@ -3481,13 +4320,13 @@
          CRITICAL: activeBookIndex initializes to -1 so ALL 7 books rest flush!
       ========================================================================= */
       const booksData = [
-        { roman: 'I', label: 'Pocket Edition 01', color: 'linear-gradient(155deg,#165942,#0D3527)' },
-        { roman: 'II', label: 'Pocket Edition 02', color: 'linear-gradient(155deg,#C7611A,#8C3D0A)' },
-        { roman: 'III', label: 'Pocket Edition 03', color: 'linear-gradient(155deg,#1E3A5F,#102138)' },
-        { roman: 'IV', label: 'Pocket Edition 04', color: 'linear-gradient(155deg,#9C7A2B,#6B5118)' },
-        { roman: 'V', label: 'Pocket Edition 05', color: 'linear-gradient(155deg,#6E242E,#43131A)' },
-        { roman: 'VI', label: 'Pocket Edition 06', color: 'linear-gradient(155deg,#165B63,#0C383D)' },
-        { roman: 'VII', label: 'Pocket Edition 07', color: 'linear-gradient(155deg,#274D32,#152E1D)' }
+        { roman: 'I', label: 'RIMA', color: 'linear-gradient(155deg,#165942,#0D3527)' },
+        { roman: 'II', label: 'Exam Excellence', color: 'linear-gradient(155deg,#C7611A,#8C3D0A)' },
+        { roman: 'III', label: 'Becoming a Doctor', color: 'linear-gradient(155deg,#1E3A5F,#102138)' },
+        { roman: 'IV', label: 'The Compass Within', color: 'linear-gradient(155deg,#9C7A2B,#6B5118)' },
+        { roman: 'V', label: 'Together We Will Rebuild India', color: 'linear-gradient(155deg,#6E242E,#43131A)' },
+        { roman: 'VI', label: 'Karmayogi Abhyudaya', color: 'linear-gradient(155deg,#165B63,#0C383D)' },
+        { roman: 'VII', label: 'Rebuild India', color: 'linear-gradient(155deg,#274D32,#152E1D)' }
       ];
 
       let activeBookIndex = -1; // ZERO books pre-elevated on load
@@ -3658,59 +4497,59 @@
         // ---------------------------------------------------------------------
         function drawRealisticYouths(poleX, groundY, sc, t, reducedMotion) {
           const wind = reducedMotion ? 0 : Math.sin(t * 2.1);
-          const breath = reducedMotion ? 0 : Math.sin(t * 1.35) * 0.7;
+          const breath = reducedMotion ? 0 : Math.sin(t * 1.35) * 0.6;
 
           function drawPerson(opts) {
-            const { dx, dir, scaleH, hairStyle, hasShawl, kurtaTop, kurtaBot, pantCol, skinTone } = opts;
+            const { dx, dir, scaleH, hairStyle, hasShawl, pose, kurtaTop, kurtaBot, pantCol, skinTone } = opts;
             const px = poleX + dx * sc;
             const s = sc * scaleH;
+            const poleLocalX = Math.abs(dx) / scaleH;
             ctx.save();
             ctx.translate(px, groundY);
             ctx.scale(dir * s, s);
 
             // Soft ground contact ambient-occlusion shadow
-            const sg = ctx.createRadialGradient(0, 1, 2, 0, 1, 16);
+            const sg = ctx.createRadialGradient(0, 1, 2, 0, 1, 14);
             sg.addColorStop(0, 'rgba(4, 16, 11, 0.56)');
             sg.addColorStop(1, 'rgba(4, 16, 11, 0)');
             ctx.fillStyle = sg;
             ctx.beginPath();
-            ctx.ellipse(0, 1, 16, 4.2, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 1, 14, 3.8, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Back leg & grounded foot
+            // Straight standing legs & grounded feet
             ctx.fillStyle = pantCol;
             ctx.beginPath();
-            ctx.moveTo(-4, -31);
-            ctx.bezierCurveTo(-6, -18, -9, -10, -10, 0);
-            ctx.lineTo(-4, 0);
-            ctx.bezierCurveTo(-2, -10, 0, -18, 2, -31);
+            ctx.moveTo(-5.5, -31);
+            ctx.lineTo(-6, 0);
+            ctx.lineTo(-1, 0);
+            ctx.lineTo(-0.5, -31);
             ctx.closePath();
             ctx.fill();
 
-            // Front leg leaning proudly toward flagpole
             ctx.beginPath();
-            ctx.moveTo(0, -31);
-            ctx.bezierCurveTo(4, -20, 7, -12, 8, 0);
-            ctx.quadraticCurveTo(12, 0, 14, -1.2);
-            ctx.quadraticCurveTo(13, -4, 10, -4);
-            ctx.bezierCurveTo(10, -14, 8, -22, 6, -32);
+            ctx.moveTo(0.5, -31);
+            ctx.lineTo(1, 0);
+            ctx.quadraticCurveTo(5.5, 0.4, 7.5, -0.8);
+            ctx.quadraticCurveTo(7.2, -3.2, 4.8, -3.5);
+            ctx.lineTo(5.5, -31);
             ctx.closePath();
             ctx.fill();
 
             ctx.save();
             ctx.translate(0, -breath * (scaleH > 0.94 ? 1 : 0.7));
 
-            // Tailored kurta / tunic torso with subtle fabric gradient
-            const kGrad = ctx.createLinearGradient(-10, -60, 10, -24);
+            // Upright tailored kurta / tunic torso
+            const kGrad = ctx.createLinearGradient(-9, -60, 9, -24);
             kGrad.addColorStop(0, kurtaBot);
             kGrad.addColorStop(1, kurtaTop);
             ctx.fillStyle = kGrad;
             ctx.beginPath();
-            ctx.moveTo(-8.5, -24);
-            ctx.bezierCurveTo(-10, -38, -9, -50, -6, -58);
-            ctx.bezierCurveTo(-2, -62, 5, -61, 8, -56);
-            ctx.bezierCurveTo(11, -48, 11, -36, 9, -24);
-            ctx.quadraticCurveTo(0, -21, -8.5, -24);
+            ctx.moveTo(-8, -24);
+            ctx.bezierCurveTo(-8.8, -38, -8.2, -50, -5.8, -58);
+            ctx.bezierCurveTo(-2, -61.5, 4.5, -60.5, 7.2, -56);
+            ctx.bezierCurveTo(9.2, -48, 9.2, -36, 8, -24);
+            ctx.quadraticCurveTo(0, -21.5, -8, -24);
             ctx.closePath();
             ctx.fill();
 
@@ -3722,111 +4561,129 @@
             ctx.quadraticCurveTo(1, -55, 5, -57);
             ctx.stroke();
 
-            // Optional billowing cream/terracotta dupatta trailing in global breeze
+            // Optional billowing cream/terracotta dupatta trailing neatly
             if (hasShawl) {
-              const sw = wind * 5.2;
+              const sw = wind * 3.2;
               ctx.fillStyle = '#EFE0BE';
               ctx.beginPath();
-              ctx.moveTo(-5, -55);
-              ctx.bezierCurveTo(-16, -50, -24 - sw * 0.5, -42, -30 - sw, -32);
-              ctx.quadraticCurveTo(-25 - sw * 0.7, -28, -20 - sw * 0.4, -34);
-              ctx.bezierCurveTo(-14, -42, -10, -48, -5, -55);
+              ctx.moveTo(-4.5, -55);
+              ctx.bezierCurveTo(-11, -50, -15 - sw * 0.4, -41, -17 - sw, -31);
+              ctx.quadraticCurveTo(-13 - sw * 0.5, -28, -10 - sw * 0.3, -34);
+              ctx.bezierCurveTo(-8, -42, -6, -48, -4.5, -55);
               ctx.closePath();
               ctx.fill();
               ctx.strokeStyle = '#C96320';
-              ctx.lineWidth = 1.25;
+              ctx.lineWidth = 1.15;
               ctx.beginPath();
-              ctx.moveTo(-5, -55);
-              ctx.bezierCurveTo(-16, -50, -24 - sw * 0.5, -42, -30 - sw, -32);
+              ctx.moveTo(-4.5, -55);
+              ctx.bezierCurveTo(-11, -50, -15 - sw * 0.4, -41, -17 - sw, -31);
               ctx.stroke();
             }
 
-            // Realistic bronze neck + upward-tilted side profile head
+            // Connected straight neck base
             ctx.fillStyle = skinTone;
             ctx.beginPath();
-            ctx.moveTo(-3, -58);
-            ctx.lineTo(-4, -64);
-            ctx.bezierCurveTo(-6, -69, -4, -75, 2, -76);
-            ctx.bezierCurveTo(6, -76, 8, -73, 8, -70);
-            ctx.lineTo(10.5, -67.5);
-            ctx.quadraticCurveTo(9, -66, 8.2, -65);
-            ctx.quadraticCurveTo(8, -62, 5, -61);
-            ctx.lineTo(3, -57);
+            ctx.moveTo(-3.2, -57.5);
+            ctx.lineTo(-3.2, -65);
+            ctx.lineTo(3.2, -65);
+            ctx.lineTo(3.2, -57.5);
             ctx.closePath();
+            ctx.fill();
+
+            // Naturally upright head with gentle upward gaze toward the flag
+            ctx.save();
+            ctx.translate(0, -63.5);
+            ctx.rotate(-0.22);
+
+            ctx.fillStyle = skinTone;
+            ctx.beginPath();
+            ctx.moveTo(-4.5, -1);
+            ctx.bezierCurveTo(-6.8, -8, -4.5, -14.5, 2, -15);
+            ctx.bezierCurveTo(6, -15, 8, -12, 8, -9);
+            ctx.lineTo(10.4, -6.5);
+            ctx.quadraticCurveTo(9, -5, 8.2, -4);
+            ctx.quadraticCurveTo(8, -1, 5, 0);
+            ctx.lineTo(-3, 0.5);
+            ctx.closePath();
+            ctx.fill();
+
+            // Clear eye & brow looking toward the flag
+            ctx.strokeStyle = '#2B1A12';
+            ctx.lineWidth = 0.85;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(4.2, -9.8);
+            ctx.quadraticCurveTo(6.0, -10.4, 7.2, -9.6);
+            ctx.stroke();
+            ctx.fillStyle = '#2B1A12';
+            ctx.beginPath();
+            ctx.arc(6.2, -8.4, 0.9, 0, Math.PI * 2);
             ctx.fill();
 
             // Distinct natural dark espresso hairstyles
             ctx.fillStyle = '#18120F';
             if (hairStyle === 'ponytail') {
               ctx.beginPath();
-              ctx.moveTo(-4, -72);
-              ctx.bezierCurveTo(-3, -78, 5, -78, 7, -73);
-              ctx.bezierCurveTo(2, -75, -1, -74, -4, -72);
+              ctx.moveTo(-4.5, -11);
+              ctx.bezierCurveTo(-3.5, -17, 5, -17, 7, -12);
+              ctx.bezierCurveTo(2, -14, -1, -13, -4.5, -11);
               ctx.closePath();
               ctx.fill();
-              // Soft flowing ponytail / braid
               ctx.beginPath();
-              ctx.moveTo(-4, -71);
-              ctx.bezierCurveTo(-10, -68, -14 - wind * 2, -62, -15 - wind * 3, -54);
-              ctx.quadraticCurveTo(-10 - wind * 1.5, -58, -6, -65);
+              ctx.moveTo(-4.5, -10);
+              ctx.bezierCurveTo(-9, -7, -11 - wind * 1.5, -1, -12 - wind * 2, 7);
+              ctx.quadraticCurveTo(-8 - wind, 3, -5.5, -4);
               ctx.closePath();
               ctx.fill();
             } else {
               ctx.beginPath();
-              ctx.moveTo(-5, -69);
-              ctx.bezierCurveTo(-7, -75, -2, -79, 4, -78);
-              ctx.bezierCurveTo(8, -77, 9, -73, 7, -71);
-              ctx.bezierCurveTo(3, -74, -2, -73, -5, -69);
+              ctx.moveTo(-5.2, -8);
+              ctx.bezierCurveTo(-7.2, -14, -2, -18, 4, -17);
+              ctx.bezierCurveTo(8, -16, 9, -12, 7, -10);
+              ctx.bezierCurveTo(3, -13, -2, -12, -5.2, -8);
               ctx.closePath();
               ctx.fill();
             }
+            ctx.restore(); // end head
 
-            // Reaching arm sleeve + bronze forearm & hand gripping the flagpole
+            // Arms naturally positioned by their sides in dignified attention
             ctx.fillStyle = kurtaTop;
             ctx.beginPath();
-            ctx.moveTo(4, -55);
-            ctx.bezierCurveTo(9, -62, 14, -70, 19, -77);
-            ctx.lineTo(22.5, -74.5);
-            ctx.bezierCurveTo(17, -67, 12, -59, 8, -50);
+            ctx.moveTo(-1.5, -54);
+            ctx.lineTo(2.8, -54);
+            ctx.lineTo(3.5, -32.5);
+            ctx.lineTo(-1.2, -32.5);
             ctx.closePath();
             ctx.fill();
             ctx.fillStyle = skinTone;
             ctx.beginPath();
-            ctx.moveTo(18.5, -76.5);
-            ctx.lineTo(24, -84);
-            ctx.lineTo(27, -81);
-            ctx.lineTo(22, -74);
-            ctx.closePath();
+            ctx.ellipse(1.2, -30, 2.1, 3.0, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Sunlit golden rim along back, face & raised arm
+            // Sunlit golden rim along back
             ctx.beginPath();
-            ctx.moveTo(-6, -58);
-            ctx.bezierCurveTo(-9, -48, -9, -36, -8, -28);
-            strokeRim(1.35, '#FFE6A3', 0.62);
-            ctx.beginPath();
-            ctx.moveTo(4, -55);
-            ctx.lineTo(24, -84);
-            strokeRim(1.2, '#FFE6A3', 0.72);
+            ctx.moveTo(-5.8, -58);
+            ctx.bezierCurveTo(-8.5, -48, -8.5, -36, -7.8, -28);
+            strokeRim(1.3, '#FFE6A3', 0.62);
 
             ctx.restore(); // end breath
             ctx.restore();
           }
 
           drawPerson({
-            dx: -36, dir: 1, scaleH: 0.92, hairStyle: 'short', hasShawl: false,
-            kurtaTop: '#3E5A72', kurtaBot: '#1F3142', pantCol: '#1B252E', skinTone: '#9C6844'
-          });
-          drawPerson({
-            dx: -16, dir: 1, scaleH: 1.0, hairStyle: 'ponytail', hasShawl: true,
+            dx: -17, dir: 1, scaleH: 1.0, hairStyle: 'ponytail', hasShawl: false, pose: 'grip',
             kurtaTop: '#9A4332', kurtaBot: '#57221D', pantCol: '#381B1B', skinTone: '#AC744D'
           });
           drawPerson({
-            dx: 16, dir: -1, scaleH: 0.96, hairStyle: 'short', hasShawl: false,
+            dx: -42, dir: 1, scaleH: 0.92, hairStyle: 'short', hasShawl: false, pose: 'stand',
+            kurtaTop: '#3E5A72', kurtaBot: '#1F3142', pantCol: '#1B252E', skinTone: '#9C6844'
+          });
+          drawPerson({
+            dx: 17, dir: -1, scaleH: 0.96, hairStyle: 'short', hasShawl: false, pose: 'grip',
             kurtaTop: '#245B46', kurtaBot: '#123326', pantCol: '#182420', skinTone: '#986340'
           });
           drawPerson({
-            dx: 36, dir: -1, scaleH: 0.88, hairStyle: 'ponytail', hasShawl: false,
+            dx: 42, dir: -1, scaleH: 0.88, hairStyle: 'ponytail', hasShawl: false, pose: 'stand',
             kurtaTop: '#B57B2C', kurtaBot: '#6B4616', pantCol: '#2B2219', skinTone: '#A8704A'
           });
         }
@@ -4047,9 +4904,19 @@
           c: leafPalette[Math.floor(rng() * leafPalette.length)]
         }));
 
-        const grassBlades = Array.from({ length: 68 }, () => ({
+        const grassBlades = Array.from({ length: 260 }, () => ({
           x: rng(),
-          h: 10 + rng() * 14,
+          yOff: rng() * 16,
+          h: 15 + rng() * 18,
+          w: 1.2 + rng() * 1.1,
+          p: rng() * Math.PI * 2,
+          c: ['#1B5E44', '#247253', '#2E8764'][Math.floor(rng() * 3)]
+        }));
+
+        const hillTufts = Array.from({ length: 96 }, () => ({
+          x: rng(),
+          yOff: 6 + rng() * 54,
+          h: 9 + rng() * 10,
           p: rng() * Math.PI * 2
         }));
 
@@ -4496,16 +5363,16 @@
           skin1.addColorStop(1, '#C58A5E');
           ctx.fillStyle = skin1;
           ctx.beginPath();
-          ctx.moveTo(-5, -59);
-          ctx.lineTo(-2.5, -67);
-          ctx.lineTo(5.5, -65);
-          ctx.lineTo(4, -57.5);
+          ctx.moveTo(-5, -58);
+          ctx.lineTo(-3, -71);
+          ctx.lineTo(5.5, -69);
+          ctx.lineTo(4.2, -57);
           ctx.closePath();
           ctx.fill();
 
           // Anatomically sculpted young man's head & facial profile (gently tilted downward)
           ctx.save();
-          ctx.translate(1.5, -69);
+          ctx.translate(1.5, -66.5);
           ctx.rotate(0.28); // natural ~16° attentive downward reading tilt
 
           // Sculpted head & crisp side profile facing RIGHT
@@ -4745,16 +5612,16 @@
           skin2.addColorStop(1, '#D89B6E'); // backlit warm nape
           ctx.fillStyle = skin2;
           ctx.beginPath();
-          ctx.moveTo(-4, -58);
-          ctx.lineTo(-5, -65);
-          ctx.lineTo(3, -66);
-          ctx.lineTo(5, -57);
+          ctx.moveTo(-4.2, -57);
+          ctx.lineTo(-5.2, -70);
+          ctx.lineTo(3.2, -71);
+          ctx.lineTo(5, -56.5);
           ctx.closePath();
           ctx.fill();
 
           // Anatomically sculpted young woman's head & profile (facing LEFT, reading)
           ctx.save();
-          ctx.translate(-1, -68);
+          ctx.translate(-1, -65.5);
           ctx.rotate(-0.26); // delicate downward reading tilt toward book
 
           ctx.fillStyle = skin2;
@@ -5415,16 +6282,32 @@
           // 4 REALISTIC Grounded Heroic Citizens holding the flagpole
           drawRealisticYouths(poleX, hillRightY + 4, isMobile ? 0.76 : Math.min(1.24, W / 1020), t, reducedMotion);
 
-          // 9. Wind-Swaying Foreground Grass Blades
-          ctx.strokeStyle = '#19543E';
-          ctx.lineWidth = 1.25;
-          grassBlades.forEach(g => {
-            const gx = g.x * W;
-            const gy = H - 2;
-            const sway = reducedMotion ? 2 : Math.sin(t * 2.1 + g.p) * 4.5;
+          // 9. Lush Wind-Swaying Foreground Grass & Hillside Tufts
+          ctx.lineCap = 'round';
+          hillTufts.forEach(gt => {
+            const gx = gt.x * W;
+            const hillY = getFrontHillPoint(gx, horizonY).y;
+            const gy = Math.min(H - 8, hillY + gt.yOff);
+            const sway = reducedMotion ? 1.5 : Math.sin(t * 1.9 + gt.p) * 3;
+            ctx.strokeStyle = 'rgba(34, 108, 79, 0.55)';
+            ctx.lineWidth = 1.15;
             ctx.beginPath();
             ctx.moveTo(gx, gy);
-            ctx.quadraticCurveTo(gx + sway * 0.5, gy - g.h * 0.5, gx + sway, gy - g.h);
+            ctx.quadraticCurveTo(gx + sway * 0.5, gy - gt.h * 0.55, gx + sway, gy - gt.h);
+            ctx.moveTo(gx + 3, gy + 1);
+            ctx.quadraticCurveTo(gx + 3 + sway * 0.4, gy - gt.h * 0.45, gx + 4 + sway, gy - gt.h * 0.8);
+            ctx.stroke();
+          });
+
+          grassBlades.forEach(g => {
+            const gx = g.x * W;
+            const gy = H - 1 - g.yOff;
+            const sway = reducedMotion ? 2 : Math.sin(t * 2.1 + g.p) * 5.2;
+            ctx.strokeStyle = g.c;
+            ctx.lineWidth = g.w;
+            ctx.beginPath();
+            ctx.moveTo(gx, gy);
+            ctx.quadraticCurveTo(gx + sway * 0.45, gy - g.h * 0.55, gx + sway, gy - g.h);
             ctx.stroke();
           });
 
