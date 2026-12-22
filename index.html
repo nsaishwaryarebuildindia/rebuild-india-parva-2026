@@ -1864,140 +1864,210 @@
     }
 
     /* =========================================================================
-       SECTION — SPECIAL INVITEES (#special-invitees)
+       SECTION — GALAXY OF LEADERS & CHANGE MAKERS (#special-invitees)
     ========================================================================= */
     .invitees-section {
       background:
-        radial-gradient(circle at 50% 0%, rgba(181, 139, 59, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 50% 48%, rgba(181, 139, 59, 0.11) 0%, rgba(15, 61, 46, 0.03) 42%, transparent 70%),
         var(--ivory-soft);
       border-top: 1px solid var(--brass-soft);
       border-bottom: 1px solid var(--brass-soft);
+      overflow: hidden;
     }
 
-    .invitees-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      align-items: stretch;
+    .invitees-section .section-head {
+      margin-bottom: 18px;
     }
 
-    @media (max-width: 980px) {
-      .invitees-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    .invitees-section .section-title {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      color: var(--emerald-deep);
     }
 
-    @media (max-width: 620px) {
-      .invitees-grid {
-        grid-template-columns: 1fr;
-      }
+    .invitees-section .section-title em {
+      color: var(--brass);
     }
 
-    .invitees-closing {
-      max-width: 680px;
-      margin: 28px auto 0;
-      padding: 18px 26px;
-      background: linear-gradient(180deg, var(--ivory-card) 0%, #F7EFE0 100%);
-      border: 1px solid rgba(181, 139, 59, 0.56);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-card);
-      text-align: center;
+    .invitees-globe-stage {
       position: relative;
+      width: 100%;
+      max-width: 780px;
+      height: clamp(420px, 56vw, 600px);
+      margin: 0 auto;
+      background: transparent;
+      border: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
     }
 
-    .invitees-closing-eyebrow {
+    .invitees-globe-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    #globeBackdropCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .globe-cloud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .globe-name-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 4px 8px;
+      color: var(--emerald-deep);
+      font-family: var(--font-display);
+      font-size: clamp(0.88rem, 1.35vw, 1.12rem);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      text-shadow: 0 1px 12px rgba(250, 246, 238, 0.95), 0 0 6px rgba(250, 246, 238, 0.85);
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition: color 0.22s ease, text-shadow 0.22s ease;
+    }
+
+    .globe-name-btn:hover,
+    .globe-name-btn:focus-visible {
+      color: #9A6F22;
+      text-shadow: 0 0 16px rgba(201, 164, 85, 0.65), 0 1px 8px rgba(250, 246, 238, 0.95);
+    }
+
+    .globe-name-btn.is-selected {
+      color: #9A6F22;
+      font-weight: 700;
+      text-shadow: 0 0 22px rgba(201, 164, 85, 0.88), 0 0 8px rgba(255, 253, 248, 0.98);
+    }
+
+    /* Floating Ivory & Antique-Gold Profile Popup (only visible on click) */
+    .globe-popup {
+      position: absolute;
+      z-index: 50;
+      width: min(310px, calc(100% - 24px));
+      background: rgba(255, 253, 248, 0.98);
+      border: 1px solid var(--brass);
+      border-radius: var(--radius-md);
+      padding: 18px 20px 18px;
+      box-shadow: 0 20px 44px -12px rgba(11, 46, 34, 0.28), 0 0 0 1px rgba(201, 164, 85, 0.22);
+      text-align: left;
+      pointer-events: auto;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .globe-popup[hidden] {
+      display: none;
+    }
+
+    .globe-popup-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--brass-hair);
+      border-radius: var(--radius);
+      background: var(--ivory);
+      color: var(--emerald-deep);
+      font-size: 1rem;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--saffron);
-      margin-bottom: 6px;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .invitees-closing-eyebrow::before,
-    .invitees-closing-eyebrow::after {
-      content: "";
-      width: 5px;
-      height: 5px;
-      background: var(--brass);
-      transform: rotate(45deg);
+    .globe-popup-close:hover {
+      background: var(--emerald);
+      color: var(--ivory);
+      border-color: var(--emerald);
     }
 
-    .invitees-closing-text {
-      font-family: var(--font-editorial);
-      font-size: 1.24rem;
-      font-weight: 600;
-      font-style: italic;
-      color: var(--emerald-deep);
-      line-height: 1.45;
-    }
-
-    .invitee-card {
-      height: 100%;
-      background: var(--ivory-card);
-      border: 1px solid rgba(181, 139, 59, 0.48);
-      border-top: 2px solid var(--brass);
-      border-radius: var(--radius-md);
-      padding: 20px 20px 18px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
-    }
-
-    .invitee-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--brass);
-      box-shadow: var(--shadow-elevated);
-    }
-
-    .invitee-kicker {
+    .globe-popup-eyebrow {
       font-size: 0.6rem;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--saffron);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .invitee-name {
+    .globe-popup-name {
       font-family: var(--font-display);
-      font-size: 1.14rem;
+      font-size: 1.2rem;
       font-weight: 600;
       color: var(--emerald-deep);
-      line-height: 1.28;
+      line-height: 1.24;
+      padding-right: 28px;
       margin-bottom: 9px;
     }
 
-    .invitee-rule {
-      width: 40px;
+    .globe-popup-rule {
+      width: 44px;
       height: 1px;
       background: linear-gradient(90deg, var(--brass), transparent);
       margin-bottom: 10px;
     }
 
-    .invitee-role {
-      font-size: 0.85rem;
+    .globe-popup-role {
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.45;
+      line-height: 1.48;
     }
 
-    .invitee-org {
-      font-size: 0.81rem;
+    .globe-popup-org {
+      font-size: 0.82rem;
       color: var(--ink-muted);
       line-height: 1.45;
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
-    .invitee-role--pending {
-      font-weight: 500;
+    .globe-popup-org[hidden] {
+      display: none;
+    }
+
+    .invitees-caption {
+      max-width: 660px;
+      margin: 10px auto 0;
+      text-align: center;
+      font-family: var(--font-editorial);
+      font-size: clamp(1.08rem, 1.5vw, 1.28rem);
       font-style: italic;
       color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 640px) {
+      .invitees-globe-stage {
+        height: 390px;
+      }
+      .globe-name-btn {
+        font-size: 0.8rem;
+        padding: 4px 6px;
+      }
+      .globe-popup {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+        width: 100%;
+        max-width: 380px;
+        margin: 12px auto 0;
+      }
     }
 
     .guest-label {
@@ -2747,139 +2817,34 @@
       </div>
     </section>
 
-        <!-- =========================================================================
-         SECTION 7 - SPECIAL INVITEES (#special-invitees)
+    <!-- =========================================================================
+         SECTION 7 - GALAXY OF LEADERS & CHANGE MAKERS (#special-invitees)
     ========================================================================= -->
     <section id="special-invitees" class="section-pad invitees-section" aria-labelledby="invitees-heading">
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Distinguished Presence</span>
-          <h2 class="section-title" id="invitees-heading">Special <em>Invitees</em></h2>
+          <h2 class="section-title" id="invitees-heading">Galaxy of Leaders &amp; <em>Change Makers</em></h2>
           <div class="ornament-rule" aria-hidden="true"><span class="ornament-diamond"></span></div>
         </div>
 
-        <div class="invitees-grid">
-          <article class="invitee-card">
-            <h3 class="invitee-name">Mr. Chandan V. K.</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Marketing &amp; Business Development Manager</p>
-          </article>
+        <div class="invitees-globe-stage" id="invitees-globe-stage" aria-label="Interactive 3D Celestial Name Globe">
+          <canvas id="globeBackdropCanvas" aria-hidden="true"></canvas>
+          <div class="globe-cloud" id="invitees-globe-cloud"></div>
 
-          <article class="invitee-card">
-            <h3 class="invitee-name">Mr. Suresh Kumar</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Education &amp; Technology Entrepreneur</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Dr. Sonia Tikku Suresh</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Education &amp; Technology Entrepreneur</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Dr. Raju C.</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Education Leader &amp; Former Corporate CEO</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Mrs. Shailaja</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">School Principal</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Ms. Preethi Sonallini</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Parenting Coach</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Mr. Madesha V.</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Academic Director</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Mr. Karanam R. Naveen</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Educator, Author &amp; Education Entrepreneur</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Mr. Shashi Kumar</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Vice Principal</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Ms. Agila Govindaraj</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Director of Academics &amp; Administration</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Dr. Hariharan Narayanan</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Educationist, Academic Leader &amp; International Professor</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Mr. Rakesh Gowda R. C.</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Optometrist &amp; Vision Care Specialist</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Mr. Sathish B. S.</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Technology Entrepreneur &amp; Business Leader</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Mr. Suresh Omkar</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Travel Entrepreneur</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Ms. Jayamma Siddaiah</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Business Leader &ndash; MGSKDP Global Solutions Pvt. Ltd.</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Ms. Shobha K. S.</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Managing Director</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Ms. Surekha</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Business Analyst</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Mr. Arvind</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Software Engineer</p>
-          </article>
-
-          <article class="invitee-card">
-            <h3 class="invitee-name">Mr. Sunil Kumar</h3>
-            <div class="invitee-rule" aria-hidden="true"></div>
-            <p class="invitee-role">Delivery Manager &ndash; TestYantra Software Solutions Pvt. Ltd.</p>
-          </article>
+          <div class="globe-popup" id="globe-popup" role="dialog" aria-modal="false" aria-labelledby="globe-popup-name" hidden>
+            <button type="button" class="globe-popup-close" id="globe-popup-close" aria-label="Close invitee profile">&times;</button>
+            <p class="globe-popup-eyebrow">Special Invitee</p>
+            <h3 class="globe-popup-name" id="globe-popup-name"></h3>
+            <div class="globe-popup-rule" aria-hidden="true"></div>
+            <p class="globe-popup-role" id="globe-popup-role"></p>
+            <p class="globe-popup-org" id="globe-popup-org" hidden></p>
+          </div>
         </div>
 
-        <div class="invitees-closing">
-          <p class="invitees-closing-eyebrow">And Counting</p>
-          <p class="invitees-closing-text">
-            &hellip;as more distinguished leaders &amp; change-makers continue to join the Parva.
-          </p>
-        </div>
+        <p class="invitees-caption">
+          Celebrating the distinguished individuals shaping ideas, inspiring communities and driving change.
+        </p>
       </div>
     </section>
 <!-- =========================================================================
@@ -3028,6 +2993,360 @@
   <script>
     (() => {
       'use strict';
+
+      /* =========================================================================
+         SECTION 7 — 3D TRANSPARENT CELESTIAL NAME GLOBE + FLOATING POPUP
+      ========================================================================= */
+      (function initInviteesGlobe() {
+        const stage = document.getElementById('invitees-globe-stage');
+        const bgCanvas = document.getElementById('globeBackdropCanvas');
+        const cloud = document.getElementById('invitees-globe-cloud');
+        const popup = document.getElementById('globe-popup');
+        const popupName = document.getElementById('globe-popup-name');
+        const popupRole = document.getElementById('globe-popup-role');
+        const popupOrg = document.getElementById('globe-popup-org');
+        const popupClose = document.getElementById('globe-popup-close');
+        if (!stage || !bgCanvas || !cloud || !popup) return;
+
+        const ctx = bgCanvas.getContext('2d');
+        const invitees = [
+          { name: 'Mr. Chandan V. K.', role: 'Marketing & Business Development Manager', org: '' },
+          { name: 'Mr. Suresh Kumar', role: 'Education & Technology Entrepreneur', org: '' },
+          { name: 'Dr. Sonia Tikku Suresh', role: 'Education & Technology Entrepreneur', org: '' },
+          { name: 'Dr. Raju C.', role: 'Education Leader & Former Corporate CEO', org: '' },
+          { name: 'Mrs. Shailaja', role: 'School Principal', org: '' },
+          { name: 'Ms. Preethi Sonallini', role: 'Parenting Coach', org: '' },
+          { name: 'Mr. Madesha V.', role: 'Academic Director', org: '' },
+          { name: 'Mr. Karanam R. Naveen (Vedansh)', role: 'Educator, Author & Education Entrepreneur', org: '' },
+          { name: 'Mr. Shashi Kumar', role: 'Vice Principal', org: '' },
+          { name: 'Ms. Agila Govindaraj', role: 'Director of Academics & Administration', org: '' },
+          { name: 'Dr. Hariharan Narayanan', role: 'Educationist, Academic Leader & International Professor', org: '' },
+          { name: 'Mr. Rakesh Gowda R. C.', role: 'Optometrist & Vision Care Specialist', org: '' },
+          { name: 'Mr. Sathish B. S.', role: 'Technology Entrepreneur & Business Leader', org: '' },
+          { name: 'Mr. Suresh Omkar', role: 'Travel Entrepreneur', org: '' },
+          { name: 'Ms. Jayamma Siddaiah', role: 'Business Leader', org: 'MGSKDP Global Solutions Pvt. Ltd.' },
+          { name: 'Ms. Shobha K. S.', role: 'Managing Director', org: '' },
+          { name: 'Ms. Surekha', role: 'Business Analyst', org: '' },
+          { name: 'Mr. Arvind', role: 'Software Engineer', org: '' },
+          { name: 'Mr. Sunil Kumar', role: 'Delivery Manager', org: 'TestYantra Software Solutions Pvt. Ltd.' }
+        ];
+
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        const nodes = invitees.map((person, i) => {
+          const y = 1 - ((i + 0.5) / invitees.length) * 2;
+          const rAtY = Math.sqrt(Math.max(0, 1 - y * y));
+          const theta = goldenAngle * i;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'globe-name-btn';
+          btn.textContent = person.name;
+          btn.setAttribute('aria-pressed', 'false');
+          cloud.appendChild(btn);
+          return {
+            person,
+            x0: Math.cos(theta) * rAtY,
+            y0: y,
+            z0: Math.sin(theta) * rAtY,
+            px: 0,
+            py: 0,
+            btn
+          };
+        });
+
+        // Subtle golden starlight particles on/around the celestial sphere
+        const particles = Array.from({ length: 42 }, (_, idx) => {
+          const y = 1 - ((idx + 0.5) / 42) * 2;
+          const rAtY = Math.sqrt(Math.max(0, 1 - y * y));
+          const th = goldenAngle * (idx + 7);
+          const dist = 0.94 + (idx % 5) * 0.045;
+          return {
+            x0: Math.cos(th) * rAtY * dist,
+            y0: y * dist,
+            z0: Math.sin(th) * rAtY * dist,
+            size: 1.2 + (idx % 3) * 0.85,
+            gold: idx % 3 !== 0
+          };
+        });
+
+        let rotX = 0.2;
+        let rotY = 0;
+        let velX = reducedMotion ? 0 : 0.0011;
+        let velY = reducedMotion ? 0 : 0.0036;
+        let isDragging = false;
+        let dragMoved = false;
+        let lastX = 0;
+        let lastY = 0;
+        let isHovering = false;
+        let selectedIdx = -1;
+        let targetRotX = null;
+        let targetRotY = null;
+        let rafId = null;
+
+        function positionPopupNearNode(node) {
+          if (window.innerWidth <= 640) return;
+          const w = stage.clientWidth;
+          const h = stage.clientHeight;
+          const popW = popup.offsetWidth || 300;
+          const popH = popup.offsetHeight || 160;
+          const cx = w * 0.5 + node.px;
+          const cy = h * 0.5 + node.py;
+          let left = cx + 22;
+          if (left + popW > w - 12) {
+            left = cx - popW - 22;
+          }
+          left = Math.max(12, Math.min(w - popW - 12, left));
+          let top = cy - popH * 0.5;
+          top = Math.max(12, Math.min(h - popH - 12, top));
+          popup.style.left = left.toFixed(0) + 'px';
+          popup.style.top = top.toFixed(0) + 'px';
+        }
+
+        function selectInvitee(idx) {
+          selectedIdx = idx;
+          nodes.forEach((n, i) => {
+            const active = i === idx;
+            n.btn.classList.toggle('is-selected', active);
+            n.btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+
+          const item = nodes[idx].person;
+          popupName.textContent = item.name;
+          popupRole.textContent = item.role;
+          if (item.org) {
+            popupOrg.textContent = item.org;
+            popupOrg.hidden = false;
+          } else {
+            popupOrg.textContent = '';
+            popupOrg.hidden = true;
+          }
+          popup.hidden = false;
+          positionPopupNearNode(nodes[idx]);
+
+          // Gently rotate selected node forward
+          const n = nodes[idx];
+          targetRotY = Math.atan2(-n.x0, n.z0);
+          const zAfterY = -n.x0 * Math.sin(targetRotY) + n.z0 * Math.cos(targetRotY);
+          targetRotX = Math.atan2(n.y0, zAfterY);
+        }
+
+        function clearSelection() {
+          selectedIdx = -1;
+          targetRotX = null;
+          targetRotY = null;
+          nodes.forEach(n => {
+            n.btn.classList.remove('is-selected');
+            n.btn.setAttribute('aria-pressed', 'false');
+          });
+          popup.hidden = true;
+        }
+
+        nodes.forEach((n, idx) => {
+          n.btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (dragMoved) return;
+            if (selectedIdx === idx) {
+              clearSelection();
+            } else {
+              selectInvitee(idx);
+            }
+          });
+        });
+
+        if (popupClose) {
+          popupClose.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clearSelection();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && selectedIdx >= 0) clearSelection();
+        });
+
+        stage.addEventListener('pointerenter', () => { isHovering = true; });
+        stage.addEventListener('pointerleave', () => { isHovering = false; });
+
+        stage.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('.globe-popup')) return;
+          isDragging = true;
+          dragMoved = false;
+          targetRotX = null;
+          targetRotY = null;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          stage.classList.add('is-dragging');
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          rotY += dx * 0.0065;
+          rotX += dy * 0.0065;
+          velY = dx * 0.0022;
+          velX = dy * 0.0022;
+        });
+
+        function endDrag() {
+          if (!isDragging) return;
+          isDragging = false;
+          stage.classList.remove('is-dragging');
+          setTimeout(() => { dragMoved = false; }, 40);
+        }
+
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+
+        function drawGlobeBackdrop(w, h, radius, focal, cosX, sinX, cosY, sinY) {
+          if (!ctx) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (bgCanvas.width !== Math.round(w * dpr) || bgCanvas.height !== Math.round(h * dpr)) {
+            bgCanvas.width = Math.round(w * dpr);
+            bgCanvas.height = Math.round(h * dpr);
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          const cx = w * 0.5;
+          const cy = h * 0.5;
+
+          // Soft translucent celestial aura over ivory
+          const aura = ctx.createRadialGradient(cx - radius * 0.2, cy - radius * 0.2, radius * 0.05, cx, cy, radius * 1.18);
+          aura.addColorStop(0, 'rgba(201, 164, 85, 0.14)');
+          aura.addColorStop(0.5, 'rgba(15, 61, 46, 0.05)');
+          aura.addColorStop(1, 'rgba(15, 61, 46, 0)');
+          ctx.fillStyle = aura;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Outer celestial rim
+          ctx.strokeStyle = 'rgba(181, 139, 59, 0.28)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * 1.02, 0, Math.PI * 2);
+          ctx.stroke();
+
+          function project(x0, y0, z0) {
+            const x1 = x0 * cosY + z0 * sinY;
+            const z1 = -x0 * sinY + z0 * cosY;
+            const y2 = y0 * cosX - z1 * sinX;
+            const z2 = y0 * sinX + z1 * cosX;
+            const persp = focal / (focal - z2 * radius);
+            return { x: cx + x1 * radius * persp, y: cy + y2 * radius * persp, z: z2 };
+          }
+
+          // Latitude rings
+          [-0.55, 0, 0.55].forEach((latY, idx) => {
+            const rLat = Math.sqrt(1 - latY * latY);
+            ctx.strokeStyle = idx === 1 ? 'rgba(181, 139, 59, 0.34)' : 'rgba(15, 61, 46, 0.14)';
+            ctx.lineWidth = idx === 1 ? 1.15 : 0.85;
+            ctx.beginPath();
+            for (let s = 0; s <= 48; s++) {
+              const a = (s / 48) * Math.PI * 2;
+              const p = project(Math.cos(a) * rLat, latY, Math.sin(a) * rLat);
+              if (s === 0) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            }
+            ctx.stroke();
+          });
+
+          // Longitude meridians
+          [0, Math.PI / 3, (2 * Math.PI) / 3].forEach((lon) => {
+            ctx.strokeStyle = 'rgba(15, 61, 46, 0.13)';
+            ctx.lineWidth = 0.85;
+            ctx.beginPath();
+            for (let s = 0; s <= 48; s++) {
+              const a = (s / 48) * Math.PI * 2;
+              const p = project(Math.cos(a) * Math.cos(lon), Math.sin(a), Math.cos(a) * Math.sin(lon));
+              if (s === 0) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            }
+            ctx.stroke();
+          });
+
+          // Golden starlight particles
+          particles.forEach((pt) => {
+            const p = project(pt.x0, pt.y0, pt.z0);
+            const alpha = 0.16 + ((p.z + 1) * 0.5) * 0.58;
+            ctx.fillStyle = pt.gold
+              ? `rgba(181, 139, 59, ${alpha.toFixed(2)})`
+              : `rgba(15, 61, 46, ${(alpha * 0.7).toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, pt.size, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        function renderGlobe() {
+          const w = stage.clientWidth;
+          const h = stage.clientHeight;
+          const radius = Math.min(w * 0.36, h * 0.4, 212);
+          const focal = radius * 2.85;
+
+          if (!isDragging) {
+            if (targetRotX !== null && targetRotY !== null) {
+              const dy = Math.atan2(Math.sin(targetRotY - rotY), Math.cos(targetRotY - rotY));
+              const dx = Math.atan2(Math.sin(targetRotX - rotX), Math.cos(targetRotX - rotX));
+              rotY += dy * 0.12;
+              rotX += dx * 0.12;
+              if (Math.abs(dy) < 0.002 && Math.abs(dx) < 0.002) {
+                rotY = targetRotY;
+                rotX = targetRotX;
+                targetRotX = null;
+                targetRotY = null;
+              }
+            } else if (selectedIdx < 0 && !reducedMotion) {
+              const speedFactor = isHovering ? 0.22 : 1;
+              velY = velY * 0.94 + 0.0036 * 0.06;
+              velX = velX * 0.94 + 0.001 * 0.06;
+              rotY += velY * speedFactor;
+              rotX += velX * speedFactor;
+            }
+          }
+
+          const cosY = Math.cos(rotY);
+          const sinY = Math.sin(rotY);
+          const cosX = Math.cos(rotX);
+          const sinX = Math.sin(rotX);
+
+          drawGlobeBackdrop(w, h, radius, focal, cosX, sinX, cosY, sinY);
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            const x1 = n.x0 * cosY + n.z0 * sinY;
+            const z1 = -n.x0 * sinY + n.z0 * cosY;
+            const y2 = n.y0 * cosX - z1 * sinX;
+            const z2 = n.y0 * sinX + z1 * cosX;
+
+            const persp = focal / (focal - z2 * radius);
+            n.px = x1 * radius * persp;
+            n.py = y2 * radius * persp;
+            const depthNorm = (z2 + 1) * 0.5;
+            const scale = 0.68 + depthNorm * 0.44;
+            const opacity = i === selectedIdx ? 1 : (0.24 + Math.pow(depthNorm, 1.35) * 0.76);
+
+            n.btn.style.transform = `translate3d(${n.px.toFixed(1)}px, ${n.py.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+            n.btn.style.opacity = opacity.toFixed(3);
+            n.btn.style.zIndex = i === selectedIdx ? '35' : String(Math.round(depthNorm * 20) + 1);
+          }
+
+          if (selectedIdx >= 0 && !popup.hidden) {
+            positionPopupNearNode(nodes[selectedIdx]);
+          }
+
+          rafId = requestAnimationFrame(renderGlobe);
+        }
+
+        rafId = requestAnimationFrame(renderGlobe);
+        window.addEventListener('pagehide', () => {
+          if (rafId) cancelAnimationFrame(rafId);
+        });
+      })();
 
       /* =========================================================================
          MOBILE NAVIGATION DRAWER
