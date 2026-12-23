@@ -3742,7 +3742,7 @@
 
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const total = invitees.length;
-        const CAROUSEL_SPEED = reducedMotion ? 0.28 : 0.78; // cards per second (continuous, never stops)
+        const CAROUSEL_SPEED = reducedMotion ? 0.16 : 0.28; // ~3.5s per card (smooth & readable)
         let phase = Math.floor(Math.random() * total); // random starting invitee on every visit
         let activeIdx = phase;
         let targetPhase = null;
