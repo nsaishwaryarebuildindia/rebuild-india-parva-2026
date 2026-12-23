@@ -2253,267 +2253,270 @@
     }
 
     /* =========================================================================
-       SECTION — GALAXY OF LEADERS & CHANGE MAKERS (#special-invitees)
+       SECTION — OUR SPECIAL INVITEES 3D CAROUSEL (#special-invitees)
     ========================================================================= */
     .invitees-section {
+      position: relative;
       background:
-        radial-gradient(circle at 50% 48%, rgba(181, 139, 59, 0.11) 0%, rgba(15, 61, 46, 0.03) 42%, transparent 70%),
+        radial-gradient(circle at 50% 48%, rgba(181, 139, 59, 0.13) 0%, rgba(15, 61, 46, 0.03) 45%, transparent 72%),
         var(--ivory-soft);
       border-top: 1px solid var(--brass-soft);
       border-bottom: 1px solid var(--brass-soft);
       overflow: hidden;
+      color: var(--ink);
     }
 
     .invitees-section .section-head {
-      margin-bottom: clamp(18px, 2.5vw, 28px);
+      margin-bottom: clamp(22px, 3vw, 34px);
     }
 
-    .invitees-subtitle {
-      margin-top: 14px;
-      font-family: var(--font-editorial);
-      font-size: clamp(1.3rem, 1.8vw, 1.625rem);
-      font-weight: 600;
+    .invitees-section .section-eyebrow {
+      color: var(--saffron);
+    }
+
+    .invitees-section .section-title {
+      color: var(--emerald-deep);
+      text-shadow: none;
+    }
+
+    .invitees-section .section-title em {
+      color: var(--saffron);
       font-style: italic;
-      color: var(--emerald);
-      letter-spacing: 0.02em;
     }
 
-    .invitees-globe-stage {
+    .invitees-carousel-shell {
       position: relative;
       width: 100%;
-      max-width: 780px;
-      height: clamp(420px, 56vw, 600px);
+      max-width: 1120px;
       margin: 0 auto;
-      background: transparent;
-      border: none;
-      touch-action: none;
+      padding: 12px 0 8px;
+    }
+
+    .invitees-orbital-ring {
+      position: absolute;
+      left: 50%;
+      bottom: 44px;
+      width: min(92%, 940px);
+      height: 92px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      border: 1px solid rgba(181, 139, 59, 0.28);
+      box-shadow: 0 0 24px rgba(181, 139, 59, 0.08);
+      pointer-events: none;
+    }
+
+    .invitees-carousel-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 34vw, 370px);
+      touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
-      cursor: grab;
     }
 
-    .invitees-globe-stage.is-dragging {
-      cursor: grabbing;
-    }
-
-    #globeBackdropCanvas {
-      position: absolute;
-      inset: 0;
+    .invitees-carousel-track {
+      position: relative;
       width: 100%;
       height: 100%;
-      display: block;
-      pointer-events: none;
     }
 
-    .globe-cloud {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .globe-name-btn {
+    .carousel-card {
       position: absolute;
       left: 50%;
       top: 50%;
-      appearance: none;
-      background: transparent;
-      border: none;
-      padding: 5px 10px;
-      color: var(--emerald-deep);
-      font-family: var(--font-display);
-      font-size: clamp(1.05rem, 1.55vw, 1.35rem);
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-      text-shadow: 0 1px 12px rgba(250, 246, 238, 0.95), 0 0 6px rgba(250, 246, 238, 0.85);
-      pointer-events: auto;
+      width: clamp(256px, 27vw, 316px);
+      min-height: clamp(266px, 28vw, 320px);
+      padding: 28px 22px 24px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(160deg, var(--ivory-card) 0%, var(--ivory) 100%);
+      border: 1px solid var(--brass-hair);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       cursor: pointer;
       will-change: transform, opacity;
-      transition: color 0.22s ease, text-shadow 0.22s ease;
+      transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.3s ease;
     }
 
-    .globe-name-btn:hover,
-    .globe-name-btn:focus-visible {
-      color: #9A6F22;
-      text-shadow: 0 0 16px rgba(201, 164, 85, 0.65), 0 1px 8px rgba(250, 246, 238, 0.95);
+    .carousel-card:not(.is-center):hover {
+      border-color: var(--brass);
+      box-shadow: 0 22px 46px rgba(11, 46, 34, 0.22), 0 0 18px rgba(181, 139, 59, 0.24);
     }
 
-    .globe-name-btn.is-selected,
-    .globe-name-btn.is-spotlight {
-      color: #9A6F22;
+    .carousel-card.is-center {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(229, 195, 116, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 50% 96%, rgba(201, 164, 85, 0.20) 0%, transparent 46%),
+        linear-gradient(158deg, var(--emerald-mid) 0%, var(--emerald) 52%, var(--emerald-deep) 100%);
+      border: 1.5px solid var(--brass);
+      box-shadow:
+        0 24px 52px -12px rgba(11, 46, 34, 0.45),
+        0 0 28px rgba(181, 139, 59, 0.25),
+        inset 0 1px 0 rgba(255, 246, 214, 0.28);
+      cursor: pointer;
+    }
+
+    .carousel-card-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.24rem, 1.75vw, 1.68rem);
       font-weight: 700;
-      text-shadow:
-        0 0 22px rgba(201, 164, 85, 0.92),
-        0 0 10px rgba(255, 253, 248, 0.98),
-        0 1px 6px rgba(250, 246, 238, 0.95);
-    }
-
-    @keyframes globeCardGlow {
-      from {
-        opacity: 0;
-        transform: translateY(8px) scale(0.97);
-        box-shadow: 0 12px 28px -10px rgba(11, 46, 34, 0.2), 0 0 0 1px rgba(201, 164, 85, 0.15);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        box-shadow: 0 20px 44px -12px rgba(11, 46, 34, 0.28), 0 0 24px rgba(201, 164, 85, 0.28);
-      }
-    }
-
-    /* Floating Ivory & Antique-Gold Profile Popup / Compact Preview */
-    .globe-popup {
-      position: absolute;
-      z-index: 50;
-      width: max-content;
-      min-width: 300px;
-      max-width: min(490px, calc(100% - 24px));
-      background: rgba(255, 253, 248, 0.98);
-      border: 1px solid var(--brass);
-      border-radius: var(--radius-md);
-      padding: 20px 24px 20px;
-      box-shadow: 0 20px 44px -12px rgba(11, 46, 34, 0.28), 0 0 24px rgba(201, 164, 85, 0.26);
-      text-align: left;
-      pointer-events: auto;
-      animation: globeCardGlow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      transition: opacity 0.26s ease, transform 0.26s ease, left 0.24s ease, top 0.24s ease;
-    }
-
-    .globe-popup.is-compact-preview {
-      min-width: 240px;
-      max-width: min(360px, calc(100% - 24px));
-      padding: 13px 16px;
-      background: rgba(255, 253, 248, 0.94);
-      box-shadow: 0 14px 32px -10px rgba(11, 46, 34, 0.22), 0 0 0 1px rgba(201, 164, 85, 0.24);
-      pointer-events: none;
-    }
-
-    .globe-popup.is-compact-preview .globe-popup-close {
-      display: none;
-    }
-
-    .globe-popup.is-compact-preview .globe-popup-name {
-      padding-right: 0;
-      font-size: clamp(1.12rem, 1.45vw, 1.32rem);
-      margin-bottom: 6px;
-    }
-
-    .globe-popup.is-compact-preview .globe-popup-rule {
-      margin-bottom: 8px;
-      width: 36px;
-    }
-
-    .globe-popup.is-compact-preview .globe-popup-role {
-      font-size: clamp(0.9rem, 1.05vw, 0.98rem);
-    }
-
-    .globe-popup.is-compact-preview .globe-popup-org {
-      font-size: clamp(0.84rem, 0.98vw, 0.92rem);
-      margin-top: 4px;
-    }
-
-    .globe-popup[hidden] {
-      display: none;
-    }
-
-    .globe-popup-close {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 28px;
-      height: 28px;
-      border: 1px solid var(--brass-hair);
-      border-radius: var(--radius);
-      background: var(--ivory);
       color: var(--emerald-deep);
-      font-size: 1rem;
+      line-height: 1.24;
+      letter-spacing: 0.01em;
+      text-wrap: balance;
+    }
+
+    .carousel-card.is-center .carousel-card-name {
+      font-size: clamp(1.42rem, 2.05vw, 1.92rem);
+      color: var(--ivory);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
+    }
+
+    .carousel-card-divider {
+      width: 44px;
+      height: 2px;
+      border-radius: 999px;
+      margin: 14px auto;
+      background: linear-gradient(90deg, transparent, var(--brass), transparent);
+      flex-shrink: 0;
+    }
+
+    .carousel-card.is-center .carousel-card-divider {
+      background: linear-gradient(90deg, transparent, #F2D78E, transparent);
+      box-shadow: 0 0 10px rgba(242, 215, 142, 0.55);
+    }
+
+    .carousel-card-role {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: var(--radius);
+      background: rgba(181, 139, 59, 0.12);
+      border: 1px solid var(--brass-hair);
+      font-family: var(--font-sans);
+      font-size: clamp(0.84rem, 1.02vw, 0.96rem);
+      font-weight: 600;
+      color: var(--emerald-deep);
+      line-height: 1.38;
+      max-width: 100%;
+    }
+
+    .carousel-card.is-center .carousel-card-role {
+      background: rgba(201, 164, 85, 0.22);
+      border-color: rgba(242, 215, 142, 0.62);
+      color: #FFFDF8;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .carousel-card-org {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: clamp(0.8rem, 0.95vw, 0.9rem);
+      font-weight: 400;
+      color: var(--ink-muted);
+      line-height: 1.42;
+      max-width: 28ch;
+    }
+
+    .carousel-card.is-center .carousel-card-org {
+      color: rgba(250, 246, 238, 0.86);
+    }
+
+    .carousel-controls {
+      position: relative;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .carousel-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius);
+      border: 1px solid var(--brass);
+      background: var(--ivory-card);
+      color: var(--emerald-deep);
+      font-size: 1.2rem;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 4px 12px rgba(11, 46, 34, 0.08);
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
     }
 
-    .globe-popup-close:hover {
+    .carousel-nav-btn:hover,
+    .carousel-nav-btn:focus-visible {
       background: var(--emerald);
       color: var(--ivory);
       border-color: var(--emerald);
+      transform: scale(1.05);
     }
 
-    .globe-popup-eyebrow {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--saffron);
-      margin-bottom: 5px;
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-width: 340px;
     }
 
-    .globe-popup-name {
-      font-family: var(--font-display);
-      font-size: clamp(1.42rem, 1.9vw, 1.75rem);
-      font-weight: 600;
-      color: var(--emerald-deep);
-      line-height: 1.24;
-      padding-right: 30px;
-      margin-bottom: 10px;
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: rgba(15, 61, 46, 0.22);
+      transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .globe-popup-rule {
-      width: 48px;
-      height: 1px;
-      background: linear-gradient(90deg, var(--brass), transparent);
-      margin-bottom: 12px;
-    }
-
-    .globe-popup-role {
-      font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.52;
-      white-space: pre-line;
-    }
-
-    .globe-popup-org {
-      font-size: clamp(1rem, 1.15vw, 1.125rem);
-      color: var(--ink-muted);
-      line-height: 1.5;
-      margin-top: 6px;
-      white-space: pre-line;
-    }
-
-    .globe-popup-org[hidden] {
-      display: none;
+    .carousel-dot.is-active {
+      background: var(--brass);
+      transform: scale(1.25);
+      box-shadow: 0 0 8px rgba(181, 139, 59, 0.72);
     }
 
     .invitees-caption {
       max-width: 720px;
-      margin: 22px auto 0;
+      margin: 20px auto 0;
       text-align: center;
       font-family: var(--font-editorial);
-      font-size: clamp(1.2rem, 1.65vw, 1.45rem);
+      font-size: clamp(1.15rem, 1.55vw, 1.38rem);
       font-style: italic;
       color: var(--ink-muted);
-      line-height: 1.62;
+      line-height: 1.6;
     }
 
     @media (max-width: 640px) {
-      .invitees-globe-stage {
-        height: 390px;
+      .invitees-carousel-stage {
+        height: 300px;
       }
-      .globe-name-btn {
-        font-size: 0.9rem;
-        padding: 6px 10px;
-        min-height: 36px;
+      .carousel-card {
+        width: min(84vw, 310px);
+        min-height: 256px;
+        padding: 24px 18px 20px;
       }
-      .globe-popup {
-        position: relative;
-        left: auto !important;
-        top: auto !important;
-        min-width: 0;
-        width: 100%;
-        max-width: 380px;
-        margin: 12px auto 0;
+      .carousel-card.is-center .carousel-card-name {
+        font-size: 1.45rem;
+      }
+      .invitees-orbital-ring {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-card {
+        transition: opacity 0.2s ease;
       }
     }
 
@@ -3517,28 +3520,24 @@
     </section>
 
     <!-- =========================================================================
-         SECTION 7 - GALAXY OF LEADERS & CHANGE MAKERS (#special-invitees)
+         SECTION 7 - OUR SPECIAL INVITEES 3D CAROUSEL (#special-invitees)
     ========================================================================= -->
     <section id="special-invitees" class="section-pad invitees-section" aria-labelledby="invitees-heading">
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Distinguished Presence</span>
-          <h2 class="section-title" id="invitees-heading">Special <em>Invitees</em></h2>
+          <h2 class="section-title" id="invitees-heading">Our Special <em>Invitees</em></h2>
           <div class="ornament-rule" aria-hidden="true"><span class="ornament-diamond"></span></div>
-          <p class="invitees-subtitle">Galaxy of Leaders &amp; Change Makers</p>
         </div>
 
-        <div class="invitees-globe-stage" id="invitees-globe-stage" aria-label="Interactive 3D Celestial Name Globe">
-          <canvas id="globeBackdropCanvas" aria-hidden="true"></canvas>
-          <div class="globe-cloud" id="invitees-globe-cloud"></div>
+        <div class="invitees-carousel-shell" id="invitees-carousel-shell">
+          <div class="invitees-orbital-ring" aria-hidden="true"></div>
+          <div class="invitees-carousel-stage" id="invitees-carousel-stage" aria-roledescription="carousel" aria-label="Our Special Invitees 3D Carousel">
+            <div class="invitees-carousel-track" id="invitees-carousel-track"></div>
+          </div>
 
-          <div class="globe-popup" id="globe-popup" role="dialog" aria-modal="false" aria-labelledby="globe-popup-name" hidden>
-            <button type="button" class="globe-popup-close" id="globe-popup-close" aria-label="Close invitee profile">&times;</button>
-            <p class="globe-popup-eyebrow">Special Invitee</p>
-            <h3 class="globe-popup-name" id="globe-popup-name"></h3>
-            <div class="globe-popup-rule" aria-hidden="true"></div>
-            <p class="globe-popup-role" id="globe-popup-role"></p>
-            <p class="globe-popup-org" id="globe-popup-org" hidden></p>
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Special Invitees pages"></div>
           </div>
         </div>
 
@@ -3705,20 +3704,17 @@
       'use strict';
 
       /* =========================================================================
-         SECTION 7 — 3D TRANSPARENT CELESTIAL NAME GLOBE + FLOATING POPUP
+         SECTION 7 — OUR SPECIAL INVITEES 3D CAROUSEL
       ========================================================================= */
-      (function initInviteesGlobe() {
-        const stage = document.getElementById('invitees-globe-stage');
-        const bgCanvas = document.getElementById('globeBackdropCanvas');
-        const cloud = document.getElementById('invitees-globe-cloud');
-        const popup = document.getElementById('globe-popup');
-        const popupName = document.getElementById('globe-popup-name');
-        const popupRole = document.getElementById('globe-popup-role');
-        const popupOrg = document.getElementById('globe-popup-org');
-        const popupClose = document.getElementById('globe-popup-close');
-        if (!stage || !bgCanvas || !cloud || !popup) return;
+      (function initInviteesCarousel() {
+        const shell = document.getElementById('invitees-carousel-shell');
+        const stage = document.getElementById('invitees-carousel-stage');
+        const track = document.getElementById('invitees-carousel-track');
+        const dotsWrap = document.getElementById('carousel-dots');
+        const prevBtn = document.getElementById('carousel-prev-btn');
+        const nextBtn = document.getElementById('carousel-next-btn');
+        if (!shell || !stage || !track || !dotsWrap) return;
 
-        const ctx = bgCanvas.getContext('2d');
         const invitees = [
           { name: 'Mr. Chandan V K', role: 'Assistant Manager – Marketing & Business Development', org: 'Rainbow Hospitals, Hebbal' },
           { name: 'Suresh Kumar', role: 'Founder | Co-Founder', org: 'Sosh Education Consulting | Neeson Technologies' },
@@ -3745,503 +3741,181 @@
         ];
 
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-        const nodes = invitees.map((person, i) => {
-          const y = 1 - ((i + 0.5) / invitees.length) * 2;
-          const rAtY = Math.sqrt(Math.max(0, 1 - y * y));
-          const theta = goldenAngle * i;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'globe-name-btn';
-          btn.textContent = person.name;
-          btn.setAttribute('aria-pressed', 'false');
-          cloud.appendChild(btn);
-          return {
-            person,
-            x0: Math.cos(theta) * rAtY,
-            y0: y,
-            z0: Math.sin(theta) * rAtY,
-            px: 0,
-            py: 0,
-            btn
-          };
-        });
-
-        // Subtle golden starlight particles on/around the celestial sphere
-        const particles = Array.from({ length: 42 }, (_, idx) => {
-          const y = 1 - ((idx + 0.5) / 42) * 2;
-          const rAtY = Math.sqrt(Math.max(0, 1 - y * y));
-          const th = goldenAngle * (idx + 7);
-          const dist = 0.94 + (idx % 5) * 0.045;
-          return {
-            x0: Math.cos(th) * rAtY * dist,
-            y0: y * dist,
-            z0: Math.sin(th) * rAtY * dist,
-            size: 1.2 + (idx % 3) * 0.85,
-            gold: idx % 3 !== 0
-          };
-        });
-
-        const sectionEl = document.getElementById('special-invitees');
-        let rotX = 0.2;
-        let rotY = 0;
-        let velX = (Math.PI * 2) / 140;
-        let velY = (Math.PI * 2) / 38;
-        let isDragging = false;
-        let dragMoved = false;
-        let lastX = 0;
-        let lastY = 0;
-        let isHovering = false;
-        let selectedIdx = -1;
-        let hoveredIdx = -1;
-        let scrollIdx = -1;
-        let isInView = true;
-        let scrollPreviewTimer = null;
-        let targetRotX = null;
-        let targetRotY = null;
+        const total = invitees.length;
+        const CAROUSEL_SPEED = reducedMotion ? 0.28 : 0.78; // cards per second (continuous, never stops)
+        let phase = Math.floor(Math.random() * total); // random starting invitee on every visit
+        let activeIdx = phase;
+        let targetPhase = null;
         let rafId = null;
+        let lastTime = 0;
 
-        function getActiveIdx() {
-          if (selectedIdx >= 0) return selectedIdx;
-          if (hoveredIdx >= 0) return hoveredIdx;
-          return scrollIdx;
-        }
+        const cards = invitees.map((person, idx) => {
+          const card = document.createElement('div');
+          card.className = 'carousel-card';
+          card.setAttribute('role', 'group');
+          card.setAttribute('aria-label', `${person.name} — ${person.role}`);
+          card.tabIndex = 0;
 
-        function positionPopupNearNode(node) {
-          if (window.innerWidth <= 640 || !node) return;
-          const w = stage.clientWidth;
-          const h = stage.clientHeight;
-          const popW = popup.offsetWidth || 340;
-          const popH = popup.offsetHeight || 130;
-          const cx = w * 0.5 + node.px;
-          const cy = h * 0.5 + node.py;
-          const halfNameW = (node.btn.offsetWidth || 120) * 0.5;
+          const nameEl = document.createElement('h3');
+          nameEl.className = 'carousel-card-name';
+          nameEl.textContent = person.name;
 
-          let left;
-          let top;
+          const ruleEl = document.createElement('div');
+          ruleEl.className = 'carousel-card-divider';
+          ruleEl.setAttribute('aria-hidden', 'true');
 
-          if (cx + halfNameW + 18 + popW <= w - 12) {
-            left = cx + halfNameW + 18;
-            top = cy - popH * 0.5;
-          } else if (cx - halfNameW - 18 - popW >= 12) {
-            left = cx - halfNameW - 18 - popW;
-            top = cy - popH * 0.5;
-          } else {
-            left = cx - popW * 0.5;
-            top = cy + 32;
-            if (top + popH > h - 12) {
-              top = cy - popH - 30;
-            }
+          const roleEl = document.createElement('p');
+          roleEl.className = 'carousel-card-role';
+          roleEl.textContent = person.role;
+
+          card.appendChild(nameEl);
+          card.appendChild(ruleEl);
+          card.appendChild(roleEl);
+
+          if (person.org) {
+            const orgEl = document.createElement('p');
+            orgEl.className = 'carousel-card-org';
+            orgEl.textContent = person.org;
+            card.appendChild(orgEl);
           }
 
-          left = Math.max(12, Math.min(w - popW - 12, left));
-          top = Math.max(12, Math.min(h - popH - 12, top));
-          popup.style.left = left.toFixed(0) + 'px';
-          popup.style.top = top.toFixed(0) + 'px';
-        }
-
-        function showPopupFor(idx, isCompact) {
-          if (idx < 0 || !nodes[idx]) {
-            popup.hidden = true;
-            popup.classList.remove('is-compact-preview');
-            return;
-          }
-          const item = nodes[idx].person;
-          popupName.textContent = item.name;
-          popupRole.textContent = item.role;
-          if (item.org) {
-            popupOrg.textContent = item.org;
-            popupOrg.hidden = false;
-          } else {
-            popupOrg.textContent = '';
-            popupOrg.hidden = true;
-          }
-          popup.classList.toggle('is-compact-preview', Boolean(isCompact));
-          popup.hidden = false;
-          positionPopupNearNode(nodes[idx]);
-        }
-
-        function syncSpotlightClasses() {
-          const activeIdx = getActiveIdx();
-          nodes.forEach((n, i) => {
-            n.btn.classList.toggle('is-selected', i === selectedIdx);
-            n.btn.classList.toggle('is-spotlight', i === activeIdx && i !== selectedIdx);
-            n.btn.setAttribute('aria-pressed', i === selectedIdx ? 'true' : 'false');
+          card.addEventListener('click', () => {
+            goTo(idx);
           });
-        }
-
-        function selectInvitee(idx) {
-          clearTimeout(scrollPreviewTimer);
-          selectedIdx = idx;
-          hoveredIdx = -1;
-          syncSpotlightClasses();
-          showPopupFor(idx, false);
-        }
-
-        function clearSelection() {
-          selectedIdx = -1;
-          targetRotX = null;
-          targetRotY = null;
-          syncSpotlightClasses();
-          if (hoveredIdx >= 0) {
-            showPopupFor(hoveredIdx, true);
-          } else {
-            popup.hidden = true;
-            popup.classList.remove('is-compact-preview');
-          }
-        }
-
-        nodes.forEach((n, idx) => {
-          n.btn.addEventListener('pointerenter', () => {
-            if (selectedIdx >= 0 || isDragging) return;
-            clearTimeout(scrollPreviewTimer);
-            hoveredIdx = idx;
-            syncSpotlightClasses();
-            showPopupFor(idx, true);
-          });
-
-          n.btn.addEventListener('pointerleave', () => {
-            if (hoveredIdx !== idx) return;
-            hoveredIdx = -1;
-            syncSpotlightClasses();
-            if (selectedIdx < 0) {
-              popup.hidden = true;
-              popup.classList.remove('is-compact-preview');
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              goTo(idx);
             }
           });
 
-          n.btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (dragMoved) return;
-            if (selectedIdx === idx) {
-              clearSelection();
+          track.appendChild(card);
+          return card;
+        });
+
+        const dots = invitees.map((person, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'carousel-dot';
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', `View ${person.name}`);
+          dot.addEventListener('click', () => goTo(idx));
+          dotsWrap.appendChild(dot);
+          return dot;
+        });
+
+        function renderCarouselFrame() {
+          const vw = window.innerWidth;
+          const isMobile = vw <= 640;
+          const isTablet = vw > 640 && vw <= 980;
+          const maxVisible = isMobile ? 0.65 : (isTablet ? 1.45 : 2.35);
+          const step1X = isTablet ? 200 : (vw < 1120 ? 220 : 256);
+          const step2X = vw < 1120 ? 375 : 438;
+
+          const nearestIdx = ((Math.round(phase) % total) + total) % total;
+          if (nearestIdx !== activeIdx) {
+            activeIdx = nearestIdx;
+          }
+
+          for (let i = 0; i < total; i++) {
+            let diff = i - phase;
+            while (diff > total / 2) diff -= total;
+            while (diff < -total / 2) diff += total;
+
+            const card = cards[i];
+            const absDiff = Math.abs(diff);
+            const isCenter = i === activeIdx;
+            card.classList.toggle('is-center', isCenter);
+            card.setAttribute('aria-hidden', absDiff > maxVisible ? 'true' : 'false');
+
+            if (absDiff <= maxVisible + 0.5) {
+              const sign = diff >= 0 ? 1 : -1;
+              const tx = absDiff <= 1
+                ? diff * step1X
+                : sign * (step1X + (absDiff - 1) * (step2X - step1X));
+              const tz = -Math.min(absDiff, 2.6) * 120;
+              const ry = -Math.max(-2.2, Math.min(2.2, diff)) * 13;
+              const sc = Math.max(0.58, 1 - absDiff * 0.15);
+              const op = Math.max(0, Math.min(1, 1 - Math.max(0, absDiff - 0.35) * 0.28));
+
+              card.style.transform = `perspective(1250px) translate3d(calc(-50% + ${tx.toFixed(1)}px), -50%, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+              card.style.opacity = op.toFixed(3);
+              card.style.zIndex = String(Math.max(1, Math.round(40 - absDiff * 10)));
+              card.style.pointerEvents = op > 0.18 ? 'auto' : 'none';
             } else {
-              selectInvitee(idx);
+              const dir = diff >= 0 ? 1 : -1;
+              card.style.transform = `perspective(1250px) translate3d(calc(-50% + ${dir * (isMobile ? 220 : 480)}px), -50%, -340px) scale(0.58)`;
+              card.style.opacity = '0';
+              card.style.zIndex = '1';
+              card.style.pointerEvents = 'none';
             }
-          });
-        });
-
-        // Scroll-reactive sequential spotlight (rotation stays independent and continuous)
-        let lastScrollSectionIdx = -1;
-        function handleScrollSpotlight() {
-          if (!sectionEl || selectedIdx >= 0 || hoveredIdx >= 0 || isDragging) return;
-
-          const rect = sectionEl.getBoundingClientRect();
-          const vh = window.innerHeight || 800;
-          const totalTravel = rect.height + vh * 0.4;
-          const raw = (vh * 0.72 - rect.top) / Math.max(1, totalTravel);
-          if (raw < 0.05 || raw > 0.96) {
-            if (scrollIdx >= 0) {
-              scrollIdx = -1;
-              syncSpotlightClasses();
-              popup.hidden = true;
-              popup.classList.remove('is-compact-preview');
-            }
-            return;
           }
-          const clamped = Math.max(0, Math.min(0.9999, (raw - 0.05) / 0.91));
-          const nextIdx = Math.floor(clamped * nodes.length);
-          if (nextIdx !== lastScrollSectionIdx) {
-            lastScrollSectionIdx = nextIdx;
-            scrollIdx = nextIdx;
-            syncSpotlightClasses();
-            showPopupFor(nextIdx, true);
-            clearTimeout(scrollPreviewTimer);
-            scrollPreviewTimer = setTimeout(() => {
-              if (selectedIdx < 0 && hoveredIdx < 0) {
-                popup.hidden = true;
-                popup.classList.remove('is-compact-preview');
-              }
-            }, 2600);
-          }
-        }
-        window.addEventListener('scroll', handleScrollSpotlight, { passive: true });
 
-        if (popupClose) {
-          popupClose.addEventListener('click', (e) => {
-            e.stopPropagation();
-            clearSelection();
+          dots.forEach((d, idx) => {
+            const active = idx === activeIdx;
+            d.classList.toggle('is-active', active);
+            d.setAttribute('aria-selected', active ? 'true' : 'false');
           });
         }
 
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && selectedIdx >= 0) clearSelection();
+        function goTo(idx) {
+          targetPhase = ((idx % total) + total) % total;
+        }
+
+        // Keyboard arrow navigation
+        shell.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            goTo(activeIdx - 1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            goTo(activeIdx + 1);
+          }
         });
 
-        stage.addEventListener('pointerenter', () => { isHovering = true; });
-        stage.addEventListener('pointerleave', () => { isHovering = false; });
-
+        // Touch swipe support on mobile & tablet
+        let swipeStartX = 0;
+        let swipeActive = false;
         stage.addEventListener('pointerdown', (e) => {
-          if (e.target.closest('.globe-popup')) return;
-          isDragging = true;
-          dragMoved = false;
-          targetRotX = null;
-          targetRotY = null;
-          lastX = e.clientX;
-          lastY = e.clientY;
-          stage.classList.add('is-dragging');
+          swipeStartX = e.clientX;
+          swipeActive = true;
         });
-
-        window.addEventListener('pointermove', (e) => {
-          if (!isDragging) return;
-          const dx = e.clientX - lastX;
-          const dy = e.clientY - lastY;
-          if (Math.abs(dx) > 8 || Math.abs(dy) > 8) dragMoved = true;
-          lastX = e.clientX;
-          lastY = e.clientY;
-          rotY += dx * 0.0065;
-          rotX += dy * 0.0065;
-          velY = dx * 0.12;
-          velX = dy * 0.12;
+        stage.addEventListener('pointerup', (e) => {
+          if (!swipeActive) return;
+          swipeActive = false;
+          const dx = e.clientX - swipeStartX;
+          if (Math.abs(dx) > 40) {
+            goTo(activeIdx + (dx < 0 ? 1 : -1));
+          }
         });
+        stage.addEventListener('pointercancel', () => { swipeActive = false; });
 
-        // Touch or click anywhere on the globe to reveal the nearest invitee
-        function findNearestInvitee(clientX, clientY) {
-          const rect = stage.getBoundingClientRect();
-          const mx = clientX - rect.left - rect.width * 0.5;
-          const my = clientY - rect.top - rect.height * 0.5;
-          let bestIdx = 0;
-          let bestScore = Infinity;
-          for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
-            const dist = Math.hypot(n.px - mx, n.py - my);
-            const depthPenalty = (n.pz !== undefined && n.pz < -0.15) ? 90 : 0;
-            const score = dist + depthPenalty;
-            if (score < bestScore) {
-              bestScore = score;
-              bestIdx = i;
+        function tick(now) {
+          if (!lastTime) lastTime = now;
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+          lastTime = now;
+
+          if (targetPhase !== null) {
+            let diff = targetPhase - phase;
+            while (diff > total / 2) diff -= total;
+            while (diff < -total / 2) diff += total;
+            if (Math.abs(diff) < 0.02) {
+              phase = targetPhase;
+              targetPhase = null;
+            } else {
+              phase = ((phase + diff * Math.min(1, dt * 8)) % total + total) % total;
             }
+          } else {
+            phase = (phase + CAROUSEL_SPEED * dt) % total;
           }
-          return bestIdx;
+
+          renderCarouselFrame();
+          rafId = requestAnimationFrame(tick);
         }
 
-        stage.addEventListener('click', (e) => {
-          if (dragMoved || e.target.closest('.globe-popup') || e.target.closest('.globe-name-btn')) return;
-          const nearest = findNearestInvitee(e.clientX, e.clientY);
-          selectInvitee(nearest);
-        });
-
-        function endDrag() {
-          if (!isDragging) return;
-          isDragging = false;
-          stage.classList.remove('is-dragging');
-          setTimeout(() => { dragMoved = false; }, 40);
-        }
-
-        window.addEventListener('pointerup', endDrag);
-        window.addEventListener('pointercancel', endDrag);
-
-        function drawGlobeBackdrop(w, h, radius, focal, cosX, sinX, cosY, sinY) {
-          if (!ctx) return;
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          if (bgCanvas.width !== Math.round(w * dpr) || bgCanvas.height !== Math.round(h * dpr)) {
-            bgCanvas.width = Math.round(w * dpr);
-            bgCanvas.height = Math.round(h * dpr);
-          }
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.clearRect(0, 0, w, h);
-
-          const cx = w * 0.5;
-          const cy = h * 0.5;
-
-          // Soft translucent celestial aura over ivory
-          const aura = ctx.createRadialGradient(cx - radius * 0.2, cy - radius * 0.2, radius * 0.05, cx, cy, radius * 1.18);
-          aura.addColorStop(0, 'rgba(201, 164, 85, 0.14)');
-          aura.addColorStop(0.5, 'rgba(15, 61, 46, 0.05)');
-          aura.addColorStop(1, 'rgba(15, 61, 46, 0)');
-          ctx.fillStyle = aura;
-          ctx.beginPath();
-          ctx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Outer celestial rim
-          ctx.strokeStyle = 'rgba(181, 139, 59, 0.28)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.arc(cx, cy, radius * 1.02, 0, Math.PI * 2);
-          ctx.stroke();
-
-          function project(x0, y0, z0) {
-            const x1 = x0 * cosY + z0 * sinY;
-            const z1 = -x0 * sinY + z0 * cosY;
-            const y2 = y0 * cosX - z1 * sinX;
-            const z2 = y0 * sinX + z1 * cosX;
-            const persp = focal / (focal - z2 * radius);
-            return { x: cx + x1 * radius * persp, y: cy + y2 * radius * persp, z: z2 };
-          }
-
-          // Latitude rings
-          [-0.55, 0, 0.55].forEach((latY, idx) => {
-            const rLat = Math.sqrt(1 - latY * latY);
-            ctx.strokeStyle = idx === 1 ? 'rgba(181, 139, 59, 0.34)' : 'rgba(15, 61, 46, 0.14)';
-            ctx.lineWidth = idx === 1 ? 1.15 : 0.85;
-            ctx.beginPath();
-            for (let s = 0; s <= 48; s++) {
-              const a = (s / 48) * Math.PI * 2;
-              const p = project(Math.cos(a) * rLat, latY, Math.sin(a) * rLat);
-              if (s === 0) ctx.moveTo(p.x, p.y);
-              else ctx.lineTo(p.x, p.y);
-            }
-            ctx.stroke();
-          });
-
-          // Longitude meridians
-          [0, Math.PI / 3, (2 * Math.PI) / 3].forEach((lon) => {
-            ctx.strokeStyle = 'rgba(15, 61, 46, 0.13)';
-            ctx.lineWidth = 0.85;
-            ctx.beginPath();
-            for (let s = 0; s <= 48; s++) {
-              const a = (s / 48) * Math.PI * 2;
-              const p = project(Math.cos(a) * Math.cos(lon), Math.sin(a), Math.cos(a) * Math.sin(lon));
-              if (s === 0) ctx.moveTo(p.x, p.y);
-              else ctx.lineTo(p.x, p.y);
-            }
-            ctx.stroke();
-          });
-
-          // Golden starlight particles
-          particles.forEach((pt) => {
-            const p = project(pt.x0, pt.y0, pt.z0);
-            const alpha = 0.16 + ((p.z + 1) * 0.5) * 0.58;
-            ctx.fillStyle = pt.gold
-              ? `rgba(181, 139, 59, ${alpha.toFixed(2)})`
-              : `rgba(15, 61, 46, ${(alpha * 0.7).toFixed(2)})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, pt.size, 0, Math.PI * 2);
-            ctx.fill();
-          });
-
-          // Pulsing golden node + fine golden light travelling along orbital connection
-          const activeIdx = getActiveIdx();
-          if (activeIdx >= 0 && nodes[activeIdx]) {
-            const targetNode = nodes[activeIdx];
-            const nowSec = performance.now() * 0.001;
-            const targetP = project(targetNode.x0, targetNode.y0, targetNode.z0);
-
-            // Equatorial anchor on the same hemisphere leading into the target node
-            const anchorTheta = Math.atan2(targetNode.z0, targetNode.x0) - 1.15;
-            const ax0 = Math.cos(anchorTheta);
-            const ay0 = 0;
-            const az0 = Math.sin(anchorTheta);
-
-            // Draw fine orbital connection arc + travelling golden light pulse
-            const arcPts = [];
-            const arcSteps = 22;
-            for (let s = 0; s <= arcSteps; s++) {
-              const frac = s / arcSteps;
-              let vx = ax0 * (1 - frac) + targetNode.x0 * frac;
-              let vy = ay0 * (1 - frac) + targetNode.y0 * frac;
-              let vz = az0 * (1 - frac) + targetNode.z0 * frac;
-              const len = Math.hypot(vx, vy, vz) || 1;
-              vx /= len; vy /= len; vz /= len;
-              arcPts.push(project(vx, vy, vz));
-            }
-
-            ctx.strokeStyle = 'rgba(201, 164, 85, 0.36)';
-            ctx.lineWidth = 1.25;
-            ctx.beginPath();
-            arcPts.forEach((pt, idx) => {
-              if (idx === 0) ctx.moveTo(pt.x, pt.y);
-              else ctx.lineTo(pt.x, pt.y);
-            });
-            ctx.stroke();
-
-            // Travelling golden light bead along the orbital connection
-            if (!reducedMotion) {
-              const travel = (nowSec * 0.65) % 1;
-              const segIdx = Math.min(arcSteps - 1, Math.floor(travel * arcSteps));
-              const localF = travel * arcSteps - segIdx;
-              const lx = arcPts[segIdx].x + (arcPts[segIdx + 1].x - arcPts[segIdx].x) * localF;
-              const ly = arcPts[segIdx].y + (arcPts[segIdx + 1].y - arcPts[segIdx].y) * localF;
-              const lGrad = ctx.createRadialGradient(lx, ly, 0, lx, ly, 10);
-              lGrad.addColorStop(0, 'rgba(255, 244, 200, 0.96)');
-              lGrad.addColorStop(0.45, 'rgba(218, 178, 92, 0.55)');
-              lGrad.addColorStop(1, 'rgba(201, 164, 85, 0)');
-              ctx.fillStyle = lGrad;
-              ctx.beginPath();
-              ctx.arc(lx, ly, 10, 0, Math.PI * 2);
-              ctx.fill();
-            }
-
-            // Pulsing golden node at the highlighted invitee
-            const pulse = reducedMotion ? 0.5 : (0.5 + 0.5 * Math.sin(nowSec * 3.2));
-            const haloR = 11 + pulse * 8;
-            const nGrad = ctx.createRadialGradient(targetP.x, targetP.y, 1, targetP.x, targetP.y, haloR);
-            nGrad.addColorStop(0, 'rgba(255, 246, 208, 0.95)');
-            nGrad.addColorStop(0.45, 'rgba(201, 164, 85, 0.45)');
-            nGrad.addColorStop(1, 'rgba(201, 164, 85, 0)');
-            ctx.fillStyle = nGrad;
-            ctx.beginPath();
-            ctx.arc(targetP.x, targetP.y, haloR, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#C9A455';
-            ctx.beginPath();
-            ctx.arc(targetP.x, targetP.y, 3.2 + pulse * 1.1, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        let lastFrameTime = 0;
-        function renderGlobe(nowMs) {
-          if (!lastFrameTime) lastFrameTime = nowMs || performance.now();
-          const dt = Math.min(0.05, Math.max(0.001, ((nowMs || performance.now()) - lastFrameTime) * 0.001));
-          lastFrameTime = nowMs || performance.now();
-
-          const w = stage.clientWidth;
-          const h = stage.clientHeight;
-          const radius = Math.min(w * 0.36, h * 0.4, 212);
-          const focal = radius * 2.85;
-          const activeIdx = getActiveIdx();
-
-          // Continuous time-based 360-degree clockwise rotation (~38s per revolution), independent of scroll
-          if (!isDragging) {
-            const speedFactor = selectedIdx >= 0 ? 0.32 : 1;
-            const targetVy = (Math.PI * 2) / 38; // ~38s per full 360° revolution
-            const targetVx = (Math.PI * 2) / 140; // gentle vertical tilt precession
-            velY = velY * 0.92 + targetVy * 0.08;
-            velX = velX * 0.92 + targetVx * 0.08;
-            rotY += velY * dt * speedFactor;
-            rotX += velX * dt * speedFactor;
-          }
-
-          const cosY = Math.cos(rotY);
-          const sinY = Math.sin(rotY);
-          const cosX = Math.cos(rotX);
-          const sinX = Math.sin(rotX);
-
-          drawGlobeBackdrop(w, h, radius, focal, cosX, sinX, cosY, sinY);
-
-          for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
-            const x1 = n.x0 * cosY + n.z0 * sinY;
-            const z1 = -n.x0 * sinY + n.z0 * cosY;
-            const y2 = n.y0 * cosX - z1 * sinX;
-            const z2 = n.y0 * sinX + z1 * cosX;
-
-            const persp = focal / (focal - z2 * radius);
-            n.px = x1 * radius * persp;
-            n.py = y2 * radius * persp;
-            n.pz = z2;
-            const depthNorm = (z2 + 1) * 0.5;
-            const isSpotlight = i === activeIdx;
-            const baseScale = 0.68 + depthNorm * 0.44;
-            const scale = isSpotlight ? Math.max(1.12, baseScale * 1.12) : baseScale;
-            const opacity = isSpotlight ? 1 : (0.24 + Math.pow(depthNorm, 1.35) * 0.76);
-
-            n.btn.style.transform = `translate3d(${n.px.toFixed(1)}px, ${n.py.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
-            n.btn.style.opacity = opacity.toFixed(3);
-            n.btn.style.zIndex = isSpotlight ? '35' : String(Math.round(depthNorm * 20) + 1);
-          }
-
-          if (activeIdx >= 0 && !popup.hidden) {
-            positionPopupNearNode(nodes[activeIdx]);
-          }
-
-          rafId = requestAnimationFrame(renderGlobe);
-        }
-
-        rafId = requestAnimationFrame(renderGlobe);
+        renderCarouselFrame();
+        rafId = requestAnimationFrame(tick);
+        window.addEventListener('resize', renderCarouselFrame);
 
         window.addEventListener('pagehide', () => {
           if (rafId) cancelAnimationFrame(rafId);
@@ -7017,14 +6691,8 @@
           return;
         }
 
-        const globeBtn = target.closest('.globe-name-btn');
-        if (globeBtn) {
-          trackEvent('special_invitee_interaction', { interaction_method: 'name_click' });
-          return;
-        }
-
-        if (target.closest('#invitees-globe-stage') && !target.closest('.globe-popup')) {
-          trackEvent('special_invitee_interaction', { interaction_method: 'globe_tap' });
+        if (target.closest('.carousel-card, .carousel-nav-btn, .carousel-dot')) {
+          trackEvent('special_invitee_interaction', { interaction_method: 'carousel_interact' });
           return;
         }
 
