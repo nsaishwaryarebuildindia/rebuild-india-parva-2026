@@ -2325,13 +2325,30 @@
       text-shadow: 0 0 16px rgba(201, 164, 85, 0.65), 0 1px 8px rgba(250, 246, 238, 0.95);
     }
 
-    .globe-name-btn.is-selected {
+    .globe-name-btn.is-selected,
+    .globe-name-btn.is-spotlight {
       color: #9A6F22;
       font-weight: 700;
-      text-shadow: 0 0 22px rgba(201, 164, 85, 0.88), 0 0 8px rgba(255, 253, 248, 0.98);
+      text-shadow:
+        0 0 22px rgba(201, 164, 85, 0.92),
+        0 0 10px rgba(255, 253, 248, 0.98),
+        0 1px 6px rgba(250, 246, 238, 0.95);
     }
 
-    /* Floating Ivory & Antique-Gold Profile Popup (only visible on click) */
+    @keyframes globeCardGlow {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+        box-shadow: 0 12px 28px -10px rgba(11, 46, 34, 0.2), 0 0 0 1px rgba(201, 164, 85, 0.15);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        box-shadow: 0 20px 44px -12px rgba(11, 46, 34, 0.28), 0 0 24px rgba(201, 164, 85, 0.28);
+      }
+    }
+
+    /* Floating Ivory & Antique-Gold Profile Popup / Compact Preview */
     .globe-popup {
       position: absolute;
       z-index: 50;
@@ -2342,10 +2359,44 @@
       border: 1px solid var(--brass);
       border-radius: var(--radius-md);
       padding: 20px 24px 20px;
-      box-shadow: 0 20px 44px -12px rgba(11, 46, 34, 0.28), 0 0 0 1px rgba(201, 164, 85, 0.22);
+      box-shadow: 0 20px 44px -12px rgba(11, 46, 34, 0.28), 0 0 24px rgba(201, 164, 85, 0.26);
       text-align: left;
       pointer-events: auto;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      animation: globeCardGlow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.26s ease, transform 0.26s ease, left 0.24s ease, top 0.24s ease;
+    }
+
+    .globe-popup.is-compact-preview {
+      min-width: 240px;
+      max-width: min(360px, calc(100% - 24px));
+      padding: 13px 16px;
+      background: rgba(255, 253, 248, 0.94);
+      box-shadow: 0 14px 32px -10px rgba(11, 46, 34, 0.22), 0 0 0 1px rgba(201, 164, 85, 0.24);
+      pointer-events: none;
+    }
+
+    .globe-popup.is-compact-preview .globe-popup-close {
+      display: none;
+    }
+
+    .globe-popup.is-compact-preview .globe-popup-name {
+      padding-right: 0;
+      font-size: clamp(1.12rem, 1.45vw, 1.32rem);
+      margin-bottom: 6px;
+    }
+
+    .globe-popup.is-compact-preview .globe-popup-rule {
+      margin-bottom: 8px;
+      width: 36px;
+    }
+
+    .globe-popup.is-compact-preview .globe-popup-role {
+      font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+    }
+
+    .globe-popup.is-compact-preview .globe-popup-org {
+      font-size: clamp(0.84rem, 0.98vw, 0.92rem);
+      margin-top: 4px;
     }
 
     .globe-popup[hidden] {
@@ -2439,7 +2490,8 @@
       }
       .globe-name-btn {
         font-size: 0.9rem;
-        padding: 4px 6px;
+        padding: 6px 10px;
+        min-height: 36px;
       }
       .globe-popup {
         position: relative;
@@ -3717,26 +3769,37 @@
           };
         });
 
+        const sectionEl = document.getElementById('special-invitees');
         let rotX = 0.2;
         let rotY = 0;
-        let velX = reducedMotion ? 0 : 0.0011;
-        let velY = reducedMotion ? 0 : 0.0036;
+        let velX = (Math.PI * 2) / 140;
+        let velY = (Math.PI * 2) / 38;
         let isDragging = false;
         let dragMoved = false;
         let lastX = 0;
         let lastY = 0;
         let isHovering = false;
         let selectedIdx = -1;
+        let hoveredIdx = -1;
+        let scrollIdx = -1;
+        let isInView = true;
+        let scrollPreviewTimer = null;
         let targetRotX = null;
         let targetRotY = null;
         let rafId = null;
 
+        function getActiveIdx() {
+          if (selectedIdx >= 0) return selectedIdx;
+          if (hoveredIdx >= 0) return hoveredIdx;
+          return scrollIdx;
+        }
+
         function positionPopupNearNode(node) {
-          if (window.innerWidth <= 640) return;
+          if (window.innerWidth <= 640 || !node) return;
           const w = stage.clientWidth;
           const h = stage.clientHeight;
-          const popW = popup.offsetWidth || 380;
-          const popH = popup.offsetHeight || 150;
+          const popW = popup.offsetWidth || 340;
+          const popH = popup.offsetHeight || 130;
           const cx = w * 0.5 + node.px;
           const cy = h * 0.5 + node.py;
           const halfNameW = (node.btn.offsetWidth || 120) * 0.5;
@@ -3764,14 +3827,12 @@
           popup.style.top = top.toFixed(0) + 'px';
         }
 
-        function selectInvitee(idx) {
-          selectedIdx = idx;
-          nodes.forEach((n, i) => {
-            const active = i === idx;
-            n.btn.classList.toggle('is-selected', active);
-            n.btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-          });
-
+        function showPopupFor(idx, isCompact) {
+          if (idx < 0 || !nodes[idx]) {
+            popup.hidden = true;
+            popup.classList.remove('is-compact-preview');
+            return;
+          }
           const item = nodes[idx].person;
           popupName.textContent = item.name;
           popupRole.textContent = item.role;
@@ -3782,28 +3843,60 @@
             popupOrg.textContent = '';
             popupOrg.hidden = true;
           }
+          popup.classList.toggle('is-compact-preview', Boolean(isCompact));
           popup.hidden = false;
           positionPopupNearNode(nodes[idx]);
+        }
 
-          // Gently rotate selected node forward
-          const n = nodes[idx];
-          targetRotY = Math.atan2(-n.x0, n.z0);
-          const zAfterY = -n.x0 * Math.sin(targetRotY) + n.z0 * Math.cos(targetRotY);
-          targetRotX = Math.atan2(n.y0, zAfterY);
+        function syncSpotlightClasses() {
+          const activeIdx = getActiveIdx();
+          nodes.forEach((n, i) => {
+            n.btn.classList.toggle('is-selected', i === selectedIdx);
+            n.btn.classList.toggle('is-spotlight', i === activeIdx && i !== selectedIdx);
+            n.btn.setAttribute('aria-pressed', i === selectedIdx ? 'true' : 'false');
+          });
+        }
+
+        function selectInvitee(idx) {
+          clearTimeout(scrollPreviewTimer);
+          selectedIdx = idx;
+          hoveredIdx = -1;
+          syncSpotlightClasses();
+          showPopupFor(idx, false);
         }
 
         function clearSelection() {
           selectedIdx = -1;
           targetRotX = null;
           targetRotY = null;
-          nodes.forEach(n => {
-            n.btn.classList.remove('is-selected');
-            n.btn.setAttribute('aria-pressed', 'false');
-          });
-          popup.hidden = true;
+          syncSpotlightClasses();
+          if (hoveredIdx >= 0) {
+            showPopupFor(hoveredIdx, true);
+          } else {
+            popup.hidden = true;
+            popup.classList.remove('is-compact-preview');
+          }
         }
 
         nodes.forEach((n, idx) => {
+          n.btn.addEventListener('pointerenter', () => {
+            if (selectedIdx >= 0 || isDragging) return;
+            clearTimeout(scrollPreviewTimer);
+            hoveredIdx = idx;
+            syncSpotlightClasses();
+            showPopupFor(idx, true);
+          });
+
+          n.btn.addEventListener('pointerleave', () => {
+            if (hoveredIdx !== idx) return;
+            hoveredIdx = -1;
+            syncSpotlightClasses();
+            if (selectedIdx < 0) {
+              popup.hidden = true;
+              popup.classList.remove('is-compact-preview');
+            }
+          });
+
           n.btn.addEventListener('click', (e) => {
             e.stopPropagation();
             if (dragMoved) return;
@@ -3814,6 +3907,42 @@
             }
           });
         });
+
+        // Scroll-reactive sequential spotlight (rotation stays independent and continuous)
+        let lastScrollSectionIdx = -1;
+        function handleScrollSpotlight() {
+          if (!sectionEl || selectedIdx >= 0 || hoveredIdx >= 0 || isDragging) return;
+
+          const rect = sectionEl.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          const totalTravel = rect.height + vh * 0.4;
+          const raw = (vh * 0.72 - rect.top) / Math.max(1, totalTravel);
+          if (raw < 0.05 || raw > 0.96) {
+            if (scrollIdx >= 0) {
+              scrollIdx = -1;
+              syncSpotlightClasses();
+              popup.hidden = true;
+              popup.classList.remove('is-compact-preview');
+            }
+            return;
+          }
+          const clamped = Math.max(0, Math.min(0.9999, (raw - 0.05) / 0.91));
+          const nextIdx = Math.floor(clamped * nodes.length);
+          if (nextIdx !== lastScrollSectionIdx) {
+            lastScrollSectionIdx = nextIdx;
+            scrollIdx = nextIdx;
+            syncSpotlightClasses();
+            showPopupFor(nextIdx, true);
+            clearTimeout(scrollPreviewTimer);
+            scrollPreviewTimer = setTimeout(() => {
+              if (selectedIdx < 0 && hoveredIdx < 0) {
+                popup.hidden = true;
+                popup.classList.remove('is-compact-preview');
+              }
+            }, 2600);
+          }
+        }
+        window.addEventListener('scroll', handleScrollSpotlight, { passive: true });
 
         if (popupClose) {
           popupClose.addEventListener('click', (e) => {
@@ -3849,8 +3978,34 @@
           lastY = e.clientY;
           rotY += dx * 0.0065;
           rotX += dy * 0.0065;
-          velY = dx * 0.0022;
-          velX = dy * 0.0022;
+          velY = dx * 0.12;
+          velX = dy * 0.12;
+        });
+
+        // Touch or click anywhere on the globe to reveal the nearest invitee
+        function findNearestInvitee(clientX, clientY) {
+          const rect = stage.getBoundingClientRect();
+          const mx = clientX - rect.left - rect.width * 0.5;
+          const my = clientY - rect.top - rect.height * 0.5;
+          let bestIdx = 0;
+          let bestScore = Infinity;
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            const dist = Math.hypot(n.px - mx, n.py - my);
+            const depthPenalty = (n.pz !== undefined && n.pz < -0.15) ? 90 : 0;
+            const score = dist + depthPenalty;
+            if (score < bestScore) {
+              bestScore = score;
+              bestIdx = i;
+            }
+          }
+          return bestIdx;
+        }
+
+        stage.addEventListener('click', (e) => {
+          if (dragMoved || e.target.closest('.globe-popup') || e.target.closest('.globe-name-btn')) return;
+          const nearest = findNearestInvitee(e.clientX, e.clientY);
+          selectInvitee(nearest);
         });
 
         function endDrag() {
@@ -3942,33 +4097,99 @@
             ctx.arc(p.x, p.y, pt.size, 0, Math.PI * 2);
             ctx.fill();
           });
+
+          // Pulsing golden node + fine golden light travelling along orbital connection
+          const activeIdx = getActiveIdx();
+          if (activeIdx >= 0 && nodes[activeIdx]) {
+            const targetNode = nodes[activeIdx];
+            const nowSec = performance.now() * 0.001;
+            const targetP = project(targetNode.x0, targetNode.y0, targetNode.z0);
+
+            // Equatorial anchor on the same hemisphere leading into the target node
+            const anchorTheta = Math.atan2(targetNode.z0, targetNode.x0) - 1.15;
+            const ax0 = Math.cos(anchorTheta);
+            const ay0 = 0;
+            const az0 = Math.sin(anchorTheta);
+
+            // Draw fine orbital connection arc + travelling golden light pulse
+            const arcPts = [];
+            const arcSteps = 22;
+            for (let s = 0; s <= arcSteps; s++) {
+              const frac = s / arcSteps;
+              let vx = ax0 * (1 - frac) + targetNode.x0 * frac;
+              let vy = ay0 * (1 - frac) + targetNode.y0 * frac;
+              let vz = az0 * (1 - frac) + targetNode.z0 * frac;
+              const len = Math.hypot(vx, vy, vz) || 1;
+              vx /= len; vy /= len; vz /= len;
+              arcPts.push(project(vx, vy, vz));
+            }
+
+            ctx.strokeStyle = 'rgba(201, 164, 85, 0.36)';
+            ctx.lineWidth = 1.25;
+            ctx.beginPath();
+            arcPts.forEach((pt, idx) => {
+              if (idx === 0) ctx.moveTo(pt.x, pt.y);
+              else ctx.lineTo(pt.x, pt.y);
+            });
+            ctx.stroke();
+
+            // Travelling golden light bead along the orbital connection
+            if (!reducedMotion) {
+              const travel = (nowSec * 0.65) % 1;
+              const segIdx = Math.min(arcSteps - 1, Math.floor(travel * arcSteps));
+              const localF = travel * arcSteps - segIdx;
+              const lx = arcPts[segIdx].x + (arcPts[segIdx + 1].x - arcPts[segIdx].x) * localF;
+              const ly = arcPts[segIdx].y + (arcPts[segIdx + 1].y - arcPts[segIdx].y) * localF;
+              const lGrad = ctx.createRadialGradient(lx, ly, 0, lx, ly, 10);
+              lGrad.addColorStop(0, 'rgba(255, 244, 200, 0.96)');
+              lGrad.addColorStop(0.45, 'rgba(218, 178, 92, 0.55)');
+              lGrad.addColorStop(1, 'rgba(201, 164, 85, 0)');
+              ctx.fillStyle = lGrad;
+              ctx.beginPath();
+              ctx.arc(lx, ly, 10, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Pulsing golden node at the highlighted invitee
+            const pulse = reducedMotion ? 0.5 : (0.5 + 0.5 * Math.sin(nowSec * 3.2));
+            const haloR = 11 + pulse * 8;
+            const nGrad = ctx.createRadialGradient(targetP.x, targetP.y, 1, targetP.x, targetP.y, haloR);
+            nGrad.addColorStop(0, 'rgba(255, 246, 208, 0.95)');
+            nGrad.addColorStop(0.45, 'rgba(201, 164, 85, 0.45)');
+            nGrad.addColorStop(1, 'rgba(201, 164, 85, 0)');
+            ctx.fillStyle = nGrad;
+            ctx.beginPath();
+            ctx.arc(targetP.x, targetP.y, haloR, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#C9A455';
+            ctx.beginPath();
+            ctx.arc(targetP.x, targetP.y, 3.2 + pulse * 1.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
 
-        function renderGlobe() {
+        let lastFrameTime = 0;
+        function renderGlobe(nowMs) {
+          if (!lastFrameTime) lastFrameTime = nowMs || performance.now();
+          const dt = Math.min(0.05, Math.max(0.001, ((nowMs || performance.now()) - lastFrameTime) * 0.001));
+          lastFrameTime = nowMs || performance.now();
+
           const w = stage.clientWidth;
           const h = stage.clientHeight;
           const radius = Math.min(w * 0.36, h * 0.4, 212);
           const focal = radius * 2.85;
+          const activeIdx = getActiveIdx();
 
+          // Continuous time-based 360-degree clockwise rotation (~38s per revolution), independent of scroll
           if (!isDragging) {
-            if (targetRotX !== null && targetRotY !== null) {
-              const dy = Math.atan2(Math.sin(targetRotY - rotY), Math.cos(targetRotY - rotY));
-              const dx = Math.atan2(Math.sin(targetRotX - rotX), Math.cos(targetRotX - rotX));
-              rotY += dy * 0.12;
-              rotX += dx * 0.12;
-              if (Math.abs(dy) < 0.002 && Math.abs(dx) < 0.002) {
-                rotY = targetRotY;
-                rotX = targetRotX;
-                targetRotX = null;
-                targetRotY = null;
-              }
-            } else if (selectedIdx < 0 && !reducedMotion) {
-              const speedFactor = isHovering ? 0.22 : 1;
-              velY = velY * 0.94 + 0.0036 * 0.06;
-              velX = velX * 0.94 + 0.001 * 0.06;
-              rotY += velY * speedFactor;
-              rotX += velX * speedFactor;
-            }
+            const speedFactor = selectedIdx >= 0 ? 0.32 : 1;
+            const targetVy = (Math.PI * 2) / 38; // ~38s per full 360° revolution
+            const targetVx = (Math.PI * 2) / 140; // gentle vertical tilt precession
+            velY = velY * 0.92 + targetVy * 0.08;
+            velX = velX * 0.92 + targetVx * 0.08;
+            rotY += velY * dt * speedFactor;
+            rotX += velX * dt * speedFactor;
           }
 
           const cosY = Math.cos(rotY);
@@ -3988,23 +4209,27 @@
             const persp = focal / (focal - z2 * radius);
             n.px = x1 * radius * persp;
             n.py = y2 * radius * persp;
+            n.pz = z2;
             const depthNorm = (z2 + 1) * 0.5;
-            const scale = 0.68 + depthNorm * 0.44;
-            const opacity = i === selectedIdx ? 1 : (0.24 + Math.pow(depthNorm, 1.35) * 0.76);
+            const isSpotlight = i === activeIdx;
+            const baseScale = 0.68 + depthNorm * 0.44;
+            const scale = isSpotlight ? Math.max(1.12, baseScale * 1.12) : baseScale;
+            const opacity = isSpotlight ? 1 : (0.24 + Math.pow(depthNorm, 1.35) * 0.76);
 
             n.btn.style.transform = `translate3d(${n.px.toFixed(1)}px, ${n.py.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
             n.btn.style.opacity = opacity.toFixed(3);
-            n.btn.style.zIndex = i === selectedIdx ? '35' : String(Math.round(depthNorm * 20) + 1);
+            n.btn.style.zIndex = isSpotlight ? '35' : String(Math.round(depthNorm * 20) + 1);
           }
 
-          if (selectedIdx >= 0 && !popup.hidden) {
-            positionPopupNearNode(nodes[selectedIdx]);
+          if (activeIdx >= 0 && !popup.hidden) {
+            positionPopupNearNode(nodes[activeIdx]);
           }
 
           rafId = requestAnimationFrame(renderGlobe);
         }
 
         rafId = requestAnimationFrame(renderGlobe);
+
         window.addEventListener('pagehide', () => {
           if (rafId) cancelAnimationFrame(rafId);
         });
