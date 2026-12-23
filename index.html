@@ -6,6 +6,19 @@
   <title>Rebuild India Parva 2026 — Official Digital Invitation</title>
   <meta name="description" content="Rebuild India Foundation warmly invites you to Rebuild India Parva 2026 on Sunday, 27 December 2026 at 4:30 PM IST in Bengaluru." />
 
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HT20X71YR6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HT20X71YR6', {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+  </script>
+
   <!-- Optional Google Fonts with graceful system serif/sans fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -6944,6 +6957,126 @@
         }
         requestAnimationFrame(drawFrame);
       })();
+    })();
+  </script>
+
+  <!-- Lightweight PII-Free GA4 Event Tracking -->
+  <script>
+    (() => {
+      'use strict';
+      function trackEvent(eventName, params) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, params || {});
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        if (target.closest('#open-invitation-btn')) {
+          trackEvent('invitation_open', { event_category: 'engagement' });
+          return;
+        }
+
+        const navLink = target.closest('.header-nav a, .mobile-nav-links a');
+        if (navLink) {
+          trackEvent('navigation_click', {
+            menu_location: navLink.closest('.mobile-nav-links') ? 'mobile_drawer' : 'desktop_header',
+            target_section: (navLink.getAttribute('href') || '').replace('#', '')
+          });
+          return;
+        }
+
+        if (target.closest('#hero-orbital-logo-btn')) {
+          trackEvent('registration_logo_click', { location: 'hero_floating_logo' });
+          return;
+        }
+
+        const regLink = target.closest('#hero-reveal-link, #venue-note-cta, a[href*="play.google.com/store/apps/details?id=com.rebuildindia.app"]');
+        if (regLink) {
+          trackEvent('registration_link_click', {
+            cta_location: regLink.id || 'app_link'
+          });
+        }
+
+        const bookEl = target.closest('.pocket-book, .book-tab-btn, #book-prev-btn, #book-next-btn, #programme a.btn');
+        if (bookEl) {
+          trackEvent('programme_interaction', {
+            action_type: bookEl.classList.contains('pocket-book')
+              ? 'book_spine_select'
+              : bookEl.classList.contains('book-tab-btn')
+                ? 'book_tab_select'
+                : (bookEl.id || 'programme_cta')
+          });
+          return;
+        }
+
+        if (target.closest('.honor-folio')) {
+          trackEvent('chief_guest_interaction', { section: 'guests' });
+          return;
+        }
+
+        const globeBtn = target.closest('.globe-name-btn');
+        if (globeBtn) {
+          trackEvent('special_invitee_interaction', { interaction_method: 'name_click' });
+          return;
+        }
+
+        if (target.closest('#invitees-globe-stage') && !target.closest('.globe-popup')) {
+          trackEvent('special_invitee_interaction', { interaction_method: 'globe_tap' });
+          return;
+        }
+
+        const venueAction = target.closest('.action-cluster a, .action-cluster button');
+        if (venueAction) {
+          trackEvent('venue_interaction', {
+            action_label: (venueAction.textContent || '').trim().toLowerCase().replace(/\s+/g, '_').slice(0, 40)
+          });
+        }
+
+        const outbound = target.closest('a[target="_blank"]');
+        if (outbound && outbound.href) {
+          try {
+            const urlObj = new URL(outbound.href);
+            if (urlObj.hostname !== window.location.hostname) {
+              trackEvent('outbound_click', {
+                link_domain: urlObj.hostname
+              });
+            }
+          } catch {}
+        }
+      }, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        const seenSections = new Set();
+        const sectionObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.target.id && !seenSections.has(entry.target.id)) {
+              seenSections.add(entry.target.id);
+              trackEvent('section_scroll_view', { section_id: entry.target.id });
+            }
+          });
+        }, { threshold: 0.25 });
+
+        ['hero', 'guests', 'programme', 'special-invitees', 'venue'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) sectionObserver.observe(el);
+        });
+      }
+
+      const seenMilestones = new Set();
+      window.addEventListener('scroll', () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        const pct = Math.round((window.scrollY / scrollable) * 100);
+        [25, 50, 75, 90].forEach((m) => {
+          if (pct >= m && !seenMilestones.has(m)) {
+            seenMilestones.add(m);
+            trackEvent('scroll_milestone', { percent_scrolled: m });
+          }
+        });
+      }, { passive: true });
     })();
   </script>
 </body>
