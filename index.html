@@ -1626,11 +1626,12 @@
       border-radius: 3px 3px 0 0;
       width: 48px;
       height: 248px;
-      padding: 12px 4px 10px;
+      padding: 18px 4px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
+      gap: 10px;
       text-align: center;
       color: #FAF6EE;
       position: relative;
@@ -1683,7 +1684,8 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       color: #F2D78E;
-      margin-top: 6px;
+      margin-top: 2px;
+      flex-shrink: 0;
       position: relative;
       z-index: 1;
     }
@@ -1693,6 +1695,7 @@
       height: 22px;
       color: #F2D78E;
       opacity: 0.95;
+      flex-shrink: 0;
       position: relative;
       z-index: 1;
     }
@@ -1706,7 +1709,10 @@
       line-height: 1.15;
       writing-mode: vertical-rl;
       transform: rotate(180deg);
-      max-height: 128px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
       color: #FAF6EE;
       position: relative;
@@ -1714,13 +1720,7 @@
     }
 
     .book-author {
-      font-size: 0.44rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #E7CE93;
-      margin-bottom: 6px;
-      position: relative;
-      z-index: 1;
+      display: none;
     }
 
     /* Distinct Heritage Cover Palettes */
@@ -1881,13 +1881,14 @@
     @media (max-width: 1040px) {
       .pocket-book {
         width: 40px;
-        height: 224px;
-        padding: 10px 3px 8px;
+        height: 232px;
+        padding: 16px 3px 18px;
+        gap: 8px;
       }
       .shelf-flank,
       .shelf-flank.gilt {
         width: 16px;
-        height: 204px;
+        height: 212px;
       }
       .shelf-row {
         gap: 2px;
@@ -1906,12 +1907,21 @@
         display: none;
       }
       .pocket-book {
-        width: 34px;
-        height: 196px;
-        padding: 8px 2px;
+        width: clamp(34px, 10.5vw, 42px);
+        height: 222px;
+        padding: 16px 2px 18px;
+        gap: 6px;
       }
-      .book-author {
-        display: none;
+      .book-roman {
+        font-size: 0.66rem;
+      }
+      .book-motif {
+        width: 18px;
+        height: 18px;
+      }
+      .book-edition {
+        font-size: 0.45rem;
+        letter-spacing: 0.03em;
       }
       .shelf-row {
         gap: 2px;
