@@ -2331,6 +2331,7 @@
       background: linear-gradient(160deg, var(--ivory-card) 0%, var(--ivory) 100%);
       border: 1px solid var(--brass-hair);
       box-shadow: var(--shadow-card);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2339,9 +2340,27 @@
       cursor: pointer;
       will-change: transform, opacity;
       transition:
-        border-color 0.25s ease,
-        box-shadow 0.25s ease,
-        background 0.3s ease;
+        border-color 0.78s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.78s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .carousel-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(229, 195, 116, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 50% 96%, rgba(201, 164, 85, 0.20) 0%, transparent 46%),
+        linear-gradient(158deg, var(--emerald-mid) 0%, var(--emerald) 52%, var(--emerald-deep) 100%);
+      opacity: var(--center-mix, 0);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .carousel-card > * {
+      position: relative;
+      z-index: 1;
     }
 
     .carousel-card:not(.is-center):hover {
@@ -2350,10 +2369,6 @@
     }
 
     .carousel-card.is-center {
-      background:
-        radial-gradient(circle at 18% 12%, rgba(229, 195, 116, 0.24) 0%, transparent 48%),
-        radial-gradient(circle at 50% 96%, rgba(201, 164, 85, 0.20) 0%, transparent 46%),
-        linear-gradient(158deg, var(--emerald-mid) 0%, var(--emerald) 52%, var(--emerald-deep) 100%);
       border: 1.5px solid var(--brass);
       box-shadow:
         0 24px 52px -12px rgba(11, 46, 34, 0.45),
@@ -2364,17 +2379,16 @@
 
     .carousel-card-name {
       font-family: var(--font-display);
-      font-size: clamp(1.24rem, 1.75vw, 1.68rem);
+      font-size: clamp(1.32rem, 1.85vw, 1.78rem);
       font-weight: 700;
       color: var(--emerald-deep);
+      color: color-mix(in srgb, var(--ivory) calc(var(--center-mix, 0) * 100%), var(--emerald-deep));
       line-height: 1.24;
       letter-spacing: 0.01em;
       text-wrap: balance;
     }
 
     .carousel-card.is-center .carousel-card-name {
-      font-size: clamp(1.42rem, 2.05vw, 1.92rem);
-      color: var(--ivory);
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
     }
 
@@ -2388,7 +2402,7 @@
     }
 
     .carousel-card.is-center .carousel-card-divider {
-      background: linear-gradient(90deg, transparent, #F2D78E, transparent);
+      filter: brightness(1.28);
       box-shadow: 0 0 10px rgba(242, 215, 142, 0.55);
     }
 
@@ -2396,20 +2410,20 @@
       display: inline-block;
       padding: 7px 16px;
       border-radius: var(--radius);
-      background: rgba(181, 139, 59, 0.12);
+      background-color: rgba(181, 139, 59, 0.12);
+      background-color: color-mix(in srgb, rgba(201, 164, 85, 0.22) calc(var(--center-mix, 0) * 100%), rgba(181, 139, 59, 0.12));
       border: 1px solid var(--brass-hair);
+      border-color: color-mix(in srgb, rgba(242, 215, 142, 0.62) calc(var(--center-mix, 0) * 100%), rgba(181, 139, 59, 0.42));
       font-family: var(--font-sans);
       font-size: clamp(0.84rem, 1.02vw, 0.96rem);
       font-weight: 600;
       color: var(--emerald-deep);
+      color: color-mix(in srgb, #FFFDF8 calc(var(--center-mix, 0) * 100%), var(--emerald-deep));
       line-height: 1.38;
       max-width: 100%;
     }
 
     .carousel-card.is-center .carousel-card-role {
-      background: rgba(201, 164, 85, 0.22);
-      border-color: rgba(242, 215, 142, 0.62);
-      color: #FFFDF8;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
 
@@ -2419,6 +2433,7 @@
       font-size: clamp(0.8rem, 0.95vw, 0.9rem);
       font-weight: 400;
       color: var(--ink-muted);
+      color: color-mix(in srgb, rgba(250, 246, 238, 0.86) calc(var(--center-mix, 0) * 100%), var(--ink-muted));
       line-height: 1.42;
       max-width: 28ch;
     }
@@ -3098,8 +3113,8 @@
 
       <nav class="header-nav" aria-label="Primary">
         <a href="#guests">Chief Guests</a>
-        <a href="#programme">Programme</a>
         <a href="#special-invitees">Special Invitees</a>
+        <a href="#programme">Programme</a>
         <a href="#venue">Venue</a>
       </nav>
 
@@ -3120,8 +3135,8 @@
     <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
       <nav class="mobile-nav-links" aria-label="Mobile navigation">
         <a href="#guests">Chief Guests</a>
-        <a href="#programme">Programme</a>
         <a href="#special-invitees">Special Invitees</a>
+        <a href="#programme">Programme</a>
         <a href="#venue">Venue</a>
       </nav>
     </div>
@@ -3368,6 +3383,33 @@
         </div>
       </div>
     </section>
+    <!-- =========================================================================
+         SECTION 7 - OUR SPECIAL INVITEES 3D CAROUSEL (#special-invitees)
+    ========================================================================= -->
+    <section id="special-invitees" class="section-pad invitees-section" aria-labelledby="invitees-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Distinguished Presence</span>
+          <h2 class="section-title" id="invitees-heading">Our Special <em>Invitees</em></h2>
+          <div class="ornament-rule" aria-hidden="true"><span class="ornament-diamond"></span></div>
+        </div>
+
+        <div class="invitees-carousel-shell" id="invitees-carousel-shell">
+          <div class="invitees-orbital-ring" aria-hidden="true"></div>
+          <div class="invitees-carousel-stage" id="invitees-carousel-stage" aria-roledescription="carousel" aria-label="Our Special Invitees 3D Carousel">
+            <div class="invitees-carousel-track" id="invitees-carousel-track"></div>
+          </div>
+
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Special Invitees pages"></div>
+          </div>
+        </div>
+
+        <p class="invitees-caption">
+          Celebrating the distinguished individuals shaping ideas, inspiring communities and driving change.
+        </p>
+      </div>
+    </section>
 <!-- =========================================================================
          SECTION 5 — UNIFIED PROGRAMME SECTION (APP LEFT + 7-BOOK BOOKCASE RIGHT)
     ========================================================================= -->
@@ -3519,33 +3561,6 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         SECTION 7 - OUR SPECIAL INVITEES 3D CAROUSEL (#special-invitees)
-    ========================================================================= -->
-    <section id="special-invitees" class="section-pad invitees-section" aria-labelledby="invitees-heading">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">Distinguished Presence</span>
-          <h2 class="section-title" id="invitees-heading">Our Special <em>Invitees</em></h2>
-          <div class="ornament-rule" aria-hidden="true"><span class="ornament-diamond"></span></div>
-        </div>
-
-        <div class="invitees-carousel-shell" id="invitees-carousel-shell">
-          <div class="invitees-orbital-ring" aria-hidden="true"></div>
-          <div class="invitees-carousel-stage" id="invitees-carousel-stage" aria-roledescription="carousel" aria-label="Our Special Invitees 3D Carousel">
-            <div class="invitees-carousel-track" id="invitees-carousel-track"></div>
-          </div>
-
-          <div class="carousel-controls">
-            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Special Invitees pages"></div>
-          </div>
-        </div>
-
-        <p class="invitees-caption">
-          Celebrating the distinguished individuals shaping ideas, inspiring communities and driving change.
-        </p>
-      </div>
-    </section>
 <!-- =========================================================================
          SECTION 7 — VENUE, RSVP & SHARE UTILITIES (#venue)
     ========================================================================= -->
@@ -3751,7 +3766,10 @@
           { name: 'Narayana M', role: 'Retired Head Master', org: 'Sri Lakshmi Ranganatha Education Society' },
           { name: 'Dr. M. Narasimha Murthy', role: 'Professor | Mentor (IFS Officers), Educationist & Counsellor', org: 'Foreign Services Institute (FSI), JNU, New Delhi' },
           { name: 'Vijay Belavanaki', role: 'Associate Professor & Public Relations Officer (PRO) | Career Counsellor & Mentor', org: 'Sai Vidya Institute of Technology, Bengaluru' },
-          { name: 'Venkatesha Parthasarathy', role: 'National Sales Head', org: 'Heat and Control South Asia Pvt. Ltd.' }
+          { name: 'Venkatesha Parthasarathy', role: 'National Sales Head', org: 'Heat and Control South Asia Pvt. Ltd.' },
+          { name: 'Padmavathi V', role: 'Art Teacher & Social Worker', org: 'Regency Institutions | Urban Gurukul Charitable Trust' },
+          { name: 'Yugandhar Poola', role: 'Managing Partner & CEO | Director & CEO', org: 'SumanTV Karnataka & Tamil Nadu | SBCS India Pvt. Ltd.' },
+          { name: 'Dr. Veena Sagar', role: 'Obstetrician (MBBS, DGO)', org: 'Health Clinic & Jayashree Multispeciality Hospital, Bengaluru' }
         ];
 
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3839,6 +3857,9 @@
             const card = cards[i];
             const absDiff = Math.abs(diff);
             const isCenter = i === activeIdx;
+            const rawMix = Math.max(0, Math.min(1, 1 - absDiff / 0.85));
+            const centerMix = rawMix * rawMix * (3 - 2 * rawMix);
+            card.style.setProperty('--center-mix', centerMix.toFixed(3));
             card.classList.toggle('is-center', isCenter);
             card.setAttribute('aria-hidden', absDiff > maxVisible ? 'true' : 'false');
 
